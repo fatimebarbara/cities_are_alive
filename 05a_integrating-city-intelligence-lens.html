@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Integrating the City Intelligence Lens into Your Work</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --teal: #1D9E75; --teal-dark: #0F6E56; --teal-deep: #04342C;
-    --teal-light: #E1F5EE; --teal-pale: #F2FBF7;
+    --teal: #b04522; --teal-dark: #15503c; --teal-deep: #061e16;
+    --teal-light: #efe8da; --teal-pale: #f8f5ee;
     --amber: #EF9F27; --amber-pale: #FAEEDA; --amber-dark: #BA7517;
     --purple: #534AB7; --purple-pale: #EEEDFE; --purple-dark: #3C3489;
     --blue: #185FA5; --blue-pale: #E6F1FB;
-    --text-dark: #1A1A1A; --text-mid: #444; --text-light: #888;
-    --bg: #F8F9F6; --white: #fff; --border: rgba(0,0,0,0.08);
+    --text-dark: #0e3b2c; --text-mid: #2e4a3f; --text-light: #6b7770;
+    --bg: #f8f5ee; --white: #fff; --border: rgba(5,30,22,0.08);
   }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.7; }
+  body { font-family: 'Work Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.7; }
 
   header {
     background: var(--teal-dark);
@@ -29,8 +29,8 @@
   .header-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
   .course-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-bottom: 1rem; }
   .section-badge { display: inline-flex; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 1.5rem; }
-  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem,4vw,2.6rem); color: #fff; line-height: 1.2; margin-bottom: 0.75rem; }
-  header h1 em { font-style: italic; color: #9FE1CB; }
+  header h1 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem,4vw,2.6rem); color: #fff; line-height: 1.2; margin-bottom: 0.75rem; }
+  header h1 em { font-style: italic; color: #de8a68; }
   header p { color: rgba(255,255,255,0.65); font-size: 0.95rem; font-weight: 300; max-width: 500px; }
 
   main { max-width: 700px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
@@ -59,7 +59,7 @@
     border-radius: 24px;
     border: 1.5px solid var(--border);
     background: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Work Sans', sans-serif;
     font-size: 13px;
     color: var(--text-mid);
     cursor: pointer;
@@ -156,7 +156,7 @@
     color: #fff;
   }
 
-  .habits-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .habits-header h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; }
   .habits-header p { font-size: 0.85rem; opacity: 0.7; margin-top: 4px; }
 
   .habits-body { padding: 1.5rem 2rem; }
@@ -194,7 +194,7 @@
   .habit-title { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); margin-bottom: 3px; }
   .habit-detail { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
 
-  .habit-item.checked .habit-title { color: var(--teal-dark); text-decoration: line-through; text-decoration-color: rgba(29,158,117,0.4); }
+  .habit-item.checked .habit-title { color: var(--teal-dark); text-decoration: line-through; text-decoration-color: rgba(176,69,34,0.4); }
 
   .habit-progress {
     display: flex;
@@ -220,7 +220,29 @@
   }
 
   .habit-progress-label { font-size: 12px; color: var(--text-light); }
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee}
+h1,h2,h3{letter-spacing:-.005em}
+.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
+.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.fbv-hero::before{display:none!important}
+.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.fbv-hero h1 em{color:#d0643a!important}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
+.fbv-hero a{color:#de8a68!important}
+.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
+.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
+.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
+.fbv-hero label{color:#de8a68!important}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -439,5 +461,11 @@
     document.getElementById('habitLabel').textContent = checked + ' / ' + total + ' committed';
   }
 </script>
+<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
+var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
+var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
+var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
+x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
+var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
 </body>
 </html>
