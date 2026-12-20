@@ -1,404 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Check Your Understanding: Systems Thinking in Cities</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2 · Check Your Understanding · Cities Are Alive</title>
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --teal:#b04522;--teal-dark:#15503c;--teal-deep:#061e16;
-    --teal-light:#efe8da;--teal-pale:#f8f5ee;
-    --amber:#EF9F27;--amber-pale:#FAEEDA;--amber-dark:#BA7517;
-    --coral:#D85A30;--coral-pale:#FAECE7;
-    --purple:#534AB7;--purple-pale:#EEEDFE;--purple-dark:#3C3489;
-    --text-dark:#0e3b2c;--text-mid:#2e4a3f;--text-light:#6b7770;
-    --bg:#f8f5ee;--white:#fff;--border:rgba(5,30,22,0.08)
-  }
-  body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text-dark);line-height:1.7;min-height:100vh}
-  header{background:var(--teal-dark);padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
-  header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05)}
-  .hi{max-width:660px;margin:0 auto;position:relative;z-index:1}
-  .ctag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);display:block;margin-bottom:.75rem}
-  .sbadge{display:inline-flex;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:1.25rem}
-  header h1{font-family:'Fraunces',serif;font-size:clamp(1.4rem,4vw,2.1rem);color:#fff;line-height:1.2;margin-bottom:.5rem}
-  header p{color:rgba(255,255,255,.65);font-size:.9rem;font-weight:300;max-width:460px}
-  .pw{max-width:660px;margin:0 auto;padding:1.25rem 1.5rem 0}
-  .pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .pl{font-size:12px;color:var(--text-light)}
-  .pc{font-size:12px;font-weight:500;color:var(--teal-dark)}
-  .ptr{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
-  .pf{height:100%;background:var(--teal);border-radius:4px;transition:width .5s cubic-bezier(.22,1,.36,1)}
-  main{max-width:660px;margin:0 auto;padding:2rem 1.5rem 4rem}
-  .qp{display:none;animation:fu .35s ease}
-  .qp.active{display:block}
-  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  .qnum{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:500;margin-bottom:.75rem}
-  .qt{font-family:'Fraunces',serif;font-size:clamp(1.05rem,3vw,1.35rem);color:var(--text-dark);line-height:1.4;margin-bottom:.4rem}
-  .qs{font-size:.85rem;color:var(--text-light);margin-bottom:1.75rem;font-style:italic}
-  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
-  .opt{padding:1rem 1.25rem;background:var(--white);border:1.5px solid var(--border);border-radius:14px;cursor:pointer;transition:all .18s;display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:var(--text-dark);line-height:1.5;text-align:left;font-family:'Work Sans',sans-serif}
-  .opt:hover{border-color:var(--teal);background:var(--teal-pale)}
-  .opt.sc{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark)}
-  .opt.sw{border-color:var(--coral);background:var(--coral-pale);color:var(--coral)}
-  .opt.sk{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark);opacity:.6}
-  .opt.disabled{cursor:default;pointer-events:none}
-  .ol{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;transition:all .18s;color:var(--text-light)}
-  .opt:hover .ol{border-color:var(--teal);color:var(--teal-dark)}
-  .opt.sc .ol{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
-  .opt.sw .ol{background:var(--coral);border-color:var(--coral);color:#fff}
-  .opt.sk .ol{background:var(--teal);border-color:var(--teal);color:#fff}
-  .fb{border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;font-size:.88rem;line-height:1.7;display:none;animation:fu .3s ease}
-  .fb.show{display:block}
-  .fb.correct{background:var(--teal-light);border:1px solid #de8a68;color:var(--teal-dark)}
-  .fb.wrong{background:var(--coral-pale);border:1px solid #F5C4B3;color:var(--coral)}
-  .fbl{font-weight:500;margin-bottom:4px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-  .fbb{color:var(--text-mid)}
-  .fb.correct .fbb{color:var(--teal-dark)}
-  .nb{display:none;width:100%;padding:13px;background:var(--teal-dark);border:none;border-radius:12px;font-family:'Work Sans',sans-serif;font-size:.95rem;font-weight:500;color:#fff;cursor:pointer;transition:background .2s}
-  .nb.show{display:block}
-  .nb:hover{background:var(--teal)}
-  .rp{display:none;animation:fu .4s ease}
-  .rp.active{display:block}
-  .rc{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden}
-  .rh{background:var(--teal-deep);padding:2rem;color:#fff;text-align:center}
-  .sc-circle{width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;flex-direction:column}
-  .sn{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;line-height:1}
-  .sd{font-size:12px;opacity:.65}
-  .rh h2{font-family:'Fraunces',serif;font-size:1.4rem;margin-bottom:6px}
-  .rh p{font-size:.85rem;opacity:.7}
-  .rb{padding:2rem}
-  .ml{display:inline-block;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:1.25rem}
-  .ri{font-size:.92rem;color:var(--text-mid);line-height:1.75;margin-bottom:1.5rem}
-  .ri strong{color:var(--teal-dark)}
-  .qrev h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:1rem;font-weight:500}
-  .ritem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem;align-items:flex-start}
-  .ritem:last-child{border-bottom:none}
-  .rdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:6px}
-  .dot-c{background:var(--teal)}
-  .dot-w{background:var(--coral)}
-  .rq{color:var(--text-mid);flex:1}
-  .fs{background:var(--teal-pale);border:1px solid #de8a68;border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.5rem;font-size:.88rem;color:var(--teal-dark);line-height:1.7}
-  .fs strong{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;opacity:.7}
 
-/* ── PDF PRINT STYLES ── */
-.pdf-bar {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: #15503c;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  z-index: 9999;
-  box-shadow: 0 -2px 12px rgba(5,30,22,0.15);
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-.pdf-bar-text { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 300; }
-.pdf-bar-text strong { color: #fff; font-weight: 500; }
-.pdf-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 20px;
-  background: rgba(255,255,255,0.15);
-  border: 1.5px solid rgba(255,255,255,0.35);
-  border-radius: 6px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px; font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.pdf-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.6); }
-@media print {
-  .pdf-bar { display: none !important; }
-  .phase-btn, .step-btn, .prog-step, .pathway-step-btn,
-  .nb, .btn-back, .btn-next, .btn-assess,
-  .rating-btn, .domain-btn, .loop-btn, .loop-selector,
-  .signal-type, .pillar-pick, .commit-btn, .pc-btn,
-  .posture-tab, .posture-tabs, .wheel-pill, .cii-wheel,
-  .domain-selector, .situation-card, .recommendation-box,
-  .nav-btns, .nav-row, .score-input { display: none !important; }
-  .phase-panel, .step-panel, .posture-panel, .domain-panel,
-  .qp, .rp, .step-panel, .domain-panel { display: block !important; opacity: 1 !important; transform: none !important; }
-  .results-panel, .completion, .rp { display: block !important; }
-  body { font-size: 11pt !important; background: #fff !important; color: #000 !important; }
-  header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: inherit !important; text-decoration: none !important; }
-  * { animation: none !important; transition: none !important; }
-  .score-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  main, .section-inner, .hi { padding-bottom: 0 !important; }
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.qq{border-top:1px solid var(--line);padding:14px 0 6px}
+.qq:first-of-type{border-top:0}
+.qq h3{font:600 17px var(--serif);color:var(--teal-dark);margin:0 0 4px}
+.qq .k{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.op{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 12px;margin:6px 0;font:15px var(--sans);cursor:pointer;color:var(--ink)}
+.op[aria-pressed=true]{border-color:var(--teal-dark);background:var(--teal-faint);font-weight:600}
+.bar{height:10px;background:var(--teal-faint);border-radius:5px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--copper)}
+.op.ok{border-color:#2c5a12;background:#eef6e8}.op.no{border-color:#9a3a1a;background:#fdf1ec}
+.qq .tag2{display:inline-block;font:600 11px var(--sans);color:var(--muted);margin-left:8px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-  <div class="hi">
-    <span class="ctag">Cities Are Alive · Section 02</span>
-    <div class="sbadge">✅ Check Your Understanding</div>
-    <h1>Systems Thinking in Cities</h1>
-    <p>Seven questions to test and deepen your grasp of flows, feedback loops, interdependence, and adaptation.</p>
-  </div>
-</header>
-<div class="pw">
-  <div class="pt"><span class="pl">Progress</span><span class="pc" id="pc">Question 1 of 7</span></div>
-  <div class="ptr"><div class="pf" id="pf" style="width:0%"></div></div>
-</div>
-<main>
-
-<div class="qp active" id="q0">
-  <p class="qnum">Question 1</p>
-  <p class="qt">A city's "intelligence" is most visible in which of the following?</p>
-  <p class="qs">Think about what animates a living system.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(0,0,false)"><span class="ol">A</span>The quality and quantity of its infrastructure</button>
-    <button class="opt" onclick="ans(0,1,true)"><span class="ol">B</span>The patterns of its flows — how people, information, resources, and emotions move through it</button>
-    <button class="opt" onclick="ans(0,2,false)"><span class="ol">C</span>Its GDP and economic output per capita</button>
-    <button class="opt" onclick="ans(0,3,false)"><span class="ol">D</span>The efficiency of its public administration</button>
-  </div>
-  <div class="fb" id="fb0"></div>
-  <button class="nb" id="nb0" onclick="nxt(1)">Next →</button>
-</div>
-
-<div class="qp" id="q1">
-  <p class="qnum">Question 2</p>
-  <p class="qt">What is the difference between a reinforcing loop and a balancing loop?</p>
-  <p class="qs">Both are feedback loops — but they do opposite things to a system.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(1,0,false)"><span class="ol">A</span>Reinforcing loops are positive; balancing loops are negative</button>
-    <button class="opt" onclick="ans(1,1,false)"><span class="ol">B</span>Reinforcing loops require more investment; balancing loops happen naturally</button>
-    <button class="opt" onclick="ans(1,2,true)"><span class="ol">C</span>Reinforcing loops amplify a pattern over time; balancing loops counteract change and seek equilibrium</button>
-    <button class="opt" onclick="ans(1,3,false)"><span class="ol">D</span>Reinforcing loops apply to infrastructure; balancing loops apply to social systems</button>
-  </div>
-  <div class="fb" id="fb1"></div>
-  <button class="nb" id="nb1" onclick="nxt(2)">Next →</button>
-</div>
-
-<div class="qp" id="q2">
-  <p class="qnum">Question 3</p>
-  <p class="qt">A neighbourhood park that used to be busy is now mostly empty. Which systems thinking question is most useful here?</p>
-  <p class="qs">Notice which question opens up the system, rather than closing it down.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(2,0,false)"><span class="ol">A</span>How do we increase programming in the park to attract more users?</button>
-    <button class="opt" onclick="ans(2,1,false)"><span class="ol">B</span>Which department is responsible for park maintenance?</button>
-    <button class="opt" onclick="ans(2,2,false)"><span class="ol">C</span>Has investment in the park decreased recently?</button>
-    <button class="opt" onclick="ans(2,3,true)"><span class="ol">D</span>What changed in the surrounding system — demographically, socially, or physically — that is producing this pattern?</button>
-  </div>
-  <div class="fb" id="fb2"></div>
-  <button class="nb" id="nb2" onclick="nxt(3)">Next →</button>
-</div>
-
-<div class="qp" id="q3">
-  <p class="qnum">Question 4</p>
-  <p class="qt">Which of the following best describes "interdependence" in an urban system?</p>
-  <p class="qs">Cities are webs, not trees.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(3,0,false)"><span class="ol">A</span>Different departments working together on the same project</button>
-    <button class="opt" onclick="ans(3,1,true)"><span class="ol">B</span>A change in one urban domain — housing, mobility, health — inevitably creates effects in other domains, whether intended or not</button>
-    <button class="opt" onclick="ans(3,2,false)"><span class="ol">C</span>Cities relying on each other for economic trade and knowledge exchange</button>
-    <button class="opt" onclick="ans(3,3,false)"><span class="ol">D</span>The dependence of a city on national government funding</button>
-  </div>
-  <div class="fb" id="fb3"></div>
-  <button class="nb" id="nb3" onclick="nxt(4)">Next →</button>
-</div>
-
-<div class="qp" id="q4">
-  <p class="qnum">Question 5</p>
-  <p class="qt">Why do "weak signals" matter more than visible crises in living systems thinking?</p>
-  <p class="qs">This is the core of what separates a learning city from a reactive city.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(4,0,false)"><span class="ol">A</span>Weak signals are cheaper to respond to than crises</button>
-    <button class="opt" onclick="ans(4,1,false)"><span class="ol">B</span>Crises are usually exaggerated by media — weak signals give a truer picture</button>
-    <button class="opt" onclick="ans(4,2,true)"><span class="ol">C</span>Weak signals are early indicators of structural patterns — by the time a crisis is visible, the underlying dynamic has usually been running for years</button>
-    <button class="opt" onclick="ans(4,3,false)"><span class="ol">D</span>Weak signals are easier to measure and track than crisis indicators</button>
-  </div>
-  <div class="fb" id="fb4"></div>
-  <button class="nb" id="nb4" onclick="nxt(5)">Next →</button>
-</div>
-
-<div class="qp" id="q5">
-  <p class="qnum">Question 6</p>
-  <p class="qt">A city improves street lighting in a declining area and crime drops in the first month. Six months later, crime is back to its original level. What most likely happened?</p>
-  <p class="qs">Test your understanding of system responses to interventions.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(5,0,false)"><span class="ol">A</span>The lighting quality deteriorated</button>
-    <button class="opt" onclick="ans(5,1,false)"><span class="ol">B</span>Criminal activity naturally cycles regardless of interventions</button>
-    <button class="opt" onclick="ans(5,2,true)"><span class="ol">C</span>The intervention addressed a symptom without changing the underlying pattern — the system adapted around it</button>
-    <button class="opt" onclick="ans(5,3,false)"><span class="ol">D</span>The initial drop was a statistical anomaly</button>
-  </div>
-  <div class="fb" id="fb5"></div>
-  <button class="nb" id="nb5" onclick="nxt(6)">Next →</button>
-</div>
-
-<div class="qp" id="q6">
-  <p class="qnum">Question 7</p>
-  <p class="qt">What does "adaptive capacity" mean in the context of a living city?</p>
-  <p class="qs">This is the ultimate measure of urban intelligence.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(6,0,false)"><span class="ol">A</span>A city's ability to attract new investment and talent during a downturn</button>
-    <button class="opt" onclick="ans(6,1,false)"><span class="ol">B</span>The flexibility built into infrastructure projects to allow future modifications</button>
-    <button class="opt" onclick="ans(6,2,false)"><span class="ol">C</span>A city's resilience to natural disasters and climate shocks</button>
-    <button class="opt" onclick="ans(6,3,true)"><span class="ol">D</span>The ability to sense emerging patterns, interpret them, and adjust before pressure forces a reactive response</button>
-  </div>
-  <div class="fb" id="fb6"></div>
-  <button class="nb" id="nb6" onclick="showR()">See my results →</button>
-</div>
-
-<div class="rp" id="res">
-  <div class="rc">
-    <div class="rh">
-      <div class="sc-circle"><span class="sn" id="sn">0</span><span class="sd">/ 7</span></div>
-      <h2 id="rt">Your systems thinking baseline</h2>
-      <p id="rs"></p>
-    </div>
-    <div class="rb">
-      <div class="ml" id="ml"></div>
-      <div class="ri" id="ri"></div>
-      <div class="qrev"><h4>Your answers</h4><div id="rv"></div></div>
-      <div class="fs" id="fs"></div>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 2 · Quiz</div>
+  <h1>Check Your Understanding<span class="pq">Systems thinking in cities: eight questions</span></h1>
+  <p class="lede">This quiz asks you to think with loops and signals. Each question has one best answer and a short explanation that covers every option. Some ask you to judge a situation the videos did not show. Most problems in a city are already a loop that has turned a few times.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
     </div>
   </div>
+  <section class="card" id="qs"></section>
+  <section class="card">
+    <h2>Your result</h2>
+    <div id="res"></div>
+    <div class="actions no-print"><button class="btn ghost" id="reset">Start again</button></div>
+  </section>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. Questions 5 and 8 use type averages from the City Intelligence Index, version 1, 2020 to 2024.</p>
 </div>
-
-</main>
 <script>
-const qs=[
-  {s:"City intelligence is visible in",c:1,f:[
-    {t:'wrong',l:'Infrastructure ≠ intelligence',b:'Infrastructure is what a city has built. Intelligence is how it actually functions — and that lives in movement, not in what stands still.'},
-    {t:'correct',l:'Flows reveal the system',b:'Exactly. The four flows — people, information, resources, and emotions — are where a city\'s adaptive capacity (or lack of it) becomes visible. A city that cannot read its own flows cannot learn.'},
-    {t:'wrong',l:'Output ≠ intelligence',b:'GDP measures output, not the city\'s capacity to learn, adapt, and improve. A wealthy city can have deeply fragile systems.'},
-    {t:'wrong',l:'Administration ≠ intelligence',b:'Administrative efficiency is one component — but a well-run machine is still a machine. Intelligence requires the ability to sense, interpret, and adapt.'}
-  ]},
-  {s:"Reinforcing vs balancing loops",c:2,f:[
-    {t:'wrong',l:'Not about positive/negative',b:'Reinforcing loops are not inherently positive — they amplify whatever is already happening. A reinforcing loop around declining safety makes things worse, not better.'},
-    {t:'wrong',l:'Not about investment',b:'Both types of loops occur in all urban systems regardless of investment levels. The distinction is about how they respond to change — amplifying it or resisting it.'},
-    {t:'correct',l:'Precise distinction',b:'Correct. A reinforcing loop around overcrowded transit produces more overcrowding over time. A balancing loop around urban heat — planting trees to reduce temperature — seeks to return the system to stability.'},
-    {t:'wrong',l:'Not domain-specific',b:'Feedback loops occur in all domains simultaneously — physical, social, economic, institutional. Separating them by domain is mechanical thinking.'}
-  ]},
-  {s:"Empty park — most useful question",c:3,f:[
-    {t:'wrong',l:'Treating the symptom',b:'Increased programming addresses the visible symptom — an empty park — without understanding why the park became empty. The system may simply adapt around the new programming.'},
-    {t:'wrong',l:'Assigning responsibility',b:'Knowing which department is responsible is necessary for action, but it doesn\'t help you understand the pattern. In living systems, most problems cross departmental boundaries anyway.'},
-    {t:'wrong',l:'One variable, not a system',b:'Investment levels are relevant but partial. The park could have maintained investment and still emptied if surrounding demographics, safety perceptions, or community trust shifted.'},
-    {t:'correct',l:'Systems question',b:'This question opens up the full system. It asks about change — which is always systemic. The answer might reveal a demographic shift, a safety concern, a new competing space, or an eroded community connection. Any of those leads to a different intervention.'}
-  ]},
-  {s:"Interdependence definition",c:1,f:[
-    {t:'wrong',l:'Coordination ≠ interdependence',b:'Departments working together is collaboration — valuable, but not the same as interdependence. Interdependence exists whether or not anyone is coordinating — it is structural, not organisational.'},
-    {t:'correct',l:'Structural definition',b:'Correct. Interdependence means that no urban domain exists in isolation. A housing decision is a mobility decision is a health decision is a trust decision. The city is a web — pull one thread and the whole structure responds.'},
-    {t:'wrong',l:'Inter-city, not intra-city',b:'You\'re describing city networks — a different concept. Interdependence refers to the structural connections within a single city\'s systems.'},
-    {t:'wrong',l:'Dependency ≠ interdependence',b:'Financial dependency on national government is a power relationship, not a systems concept. Interdependence is about structural connections between urban domains.'}
-  ]},
-  {s:"Why weak signals matter more",c:2,f:[
-    {t:'wrong',l:'Not about cost',b:'The value of weak signals has nothing to do with the cost of response. A weak signal detected early can prevent a crisis that would cost far more — but the argument is about learning capacity, not budget.'},
-    {t:'wrong',l:'Not a media critique',b:'This conflates signal quality with media representation. Crises are real — the point is that they are usually the visible end of a pattern that was running long before the crisis became public.'},
-    {t:'correct',l:'Early structural indicators',b:'Exactly. A small decline in park usage, a quiet shift in commuting behaviour, a subtle change in institutional trust — these are the system communicating. By the time a crisis is visible, the loop has been running for years. Learning cities sense these patterns early. Reactive cities wait.'},
-    {t:'wrong',l:'Not about measurability',b:'Weak signals are often harder to measure than crisis indicators — they are qualitative, distributed, and easy to dismiss. Their value is not their measurability but their earliness.'}
-  ]},
-  {s:"Lighting improves then crime returns",c:2,f:[
-    {t:'wrong',l:'Possible but insufficient',b:'If the lighting quality deteriorated this quickly, the intervention was poorly implemented — but this doesn\'t explain the pattern systematically. The question is asking about systems dynamics.'},
-    {t:'wrong',l:'Assumes system neutrality',b:'Criminal activity does not cycle independently of conditions. It responds to structural factors — opportunity, surveillance, community presence, economic pressure. The system is not neutral.'},
-    {t:'correct',l:'System adaptation',b:'This is a classic systems response to symptom-level intervention. The underlying pattern — fragile community, eroded social infrastructure, economic marginalisation — was unchanged. The system adapted around the new lighting. Intelligent intervention would have targeted the structural conditions, not the visibility of the symptom.'},
-    {t:'wrong',l:'Avoids the systemic explanation',b:'Statistical anomaly is a way of denying that something systematic happened. In complex urban systems, patterns are almost never random — they are structural responses.'}
-  ]},
-  {s:"Adaptive capacity definition",c:3,f:[
-    {t:'wrong',l:'Attractiveness ≠ adaptiveness',b:'Attracting investment during a downturn is a form of resilience — but it is not the same as adaptive capacity. A city can attract investment and still fail to learn from its own patterns.'},
-    {t:'wrong',l:'Infrastructure flexibility ≠ adaptive capacity',b:'Built-in flexibility is design optionality — a component of adaptive capacity, not its definition. Adaptive capacity is systemic, not architectural.'},
-    {t:'wrong',l:'Disaster resilience is partial',b:'Disaster resilience is one application of adaptive capacity — but the concept is broader. It applies to economic shifts, social changes, governance failures, and slow-moving environmental pressures, not just sudden shocks.'},
-    {t:'correct',l:'Full definition',b:'Exactly. Adaptive capacity is the city\'s ability to learn before it is forced to. It requires sensing (noticing weak signals), interpreting (understanding the pattern), and adjusting (acting before collapse). Learning cities have it. Reactive cities don\'t.'}
-  ]}
-];
-const ua=[];
-function ans(qi,oi,correct){
-  const p=document.getElementById('q'+qi);
-  p.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
-  p.querySelectorAll('.opt')[oi].classList.add(correct?'sc':'sw');
-  if(!correct)p.querySelectorAll('.opt')[qs[qi].c].classList.add('sk');
-  const f=qs[qi].f[oi];
-  const fb=document.getElementById('fb'+qi);
-  fb.className='fb show '+(correct?'correct':'wrong');
-  fb.innerHTML=`<div class="fbl">${f.l}</div><div class="fbb">${f.b}</div>`;
-  document.getElementById('nb'+qi).classList.add('show');
-  ua[qi]=correct;
-  document.getElementById('pf').style.width=((qi+1)/7*100)+'%';
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const Q=[
+ {g:'Loops',t:'On a high street, a few shops close. Fewer people come to shop there, so more shops close. What kind of loop is this?',o:['A reinforcing loop','A balancing loop','A one-off decline with no loop','A delay'],c:0,
+  f:'This is a reinforcing loop: each closure makes the next one more likely, so the story comes back stronger each time round. Every link pushes the same way, from fewer shops to fewer visitors to fewer shops. A balancing loop would pull the street back towards where it was, a one-off decline would stop by itself, and a delay is a feature of loops: it is the time a link takes.'},
+ {g:'Loops',t:'Rents rise fast in one district. Some households and firms move to cheaper areas nearby, demand eases, and rents rise more slowly. What kind of loop is this?',o:['A reinforcing loop','A balancing loop','No loop: the market simply corrected','A weak signal'],c:1,
+  f:'This is a balancing loop: rising rents push people out, which eases demand and slows the rise. One link pushes the opposite way, so the loop pulls the system back. Calling it “the market correcting” describes the same loop without seeing it, and that misses who had to move. A reinforcing loop would make rents climb faster, and a weak signal is only an early sign that a loop may be turning.'},
+ {g:'Loops',t:'A city cuts an evening bus route to save money. Two years later, car ownership in that district has risen, and nobody links the two. What does this show?',o:['That residents preferred cars all along','A delay hiding a loop','That the saving was worth it','A balancing loop at work'],c:1,
+  f:'It shows a delay hiding a loop: the cut weakened the service, people adapted by buying cars, and the two years in between made the decision look unrelated. Delays are where most surprises in city work come from. The idea that residents preferred cars all along ignores what changed, the saving cannot be judged until the response is counted, and a balancing loop would have pulled car use back down.'},
+ {g:'Signals',t:'A city’s health figures are improving. Which of these is most worth watching as a possible weak signal?',o:['The overall health score','The number of hospital beds','The share of people who say they have someone to turn to','The health budget'],c:2,
+  f:'The most useful one to watch is the share of people who say they have someone to turn to. It is small, quiet and easy to file under “other”, and it can move before the headline does. The health score is the headline itself; beds and budget describe effort and capacity, and say little about what is starting to change in people’s lives.'},
+ {g:'Signals',t:'In Europe’s capital cities, 2020 to 2024, health got better on average while fewer people said they could get help from someone they know, and fewer were satisfied with life. What is the soundest reading?',o:['The health gains are not real','Loneliness caused the fall in satisfaction','The headline improved and two quieter measures fell: ask what links them, and keep watching the quieter ones','Nothing can be said until the next survey'],c:2,
+  f:'The soundest reading holds both: the headline improved, two quieter measures fell, so ask what links them and keep watching the quiet ones. The health gains are real progress. The data shows which measures moved, and says nothing about causes, so claiming loneliness caused anything goes too far. Waiting for the next survey throws away an early signal that is already there.'},
+ {g:'Adapting',t:'A housing team notices more second complaints about damp on one estate. Which response shows the most adaptive capacity?',o:['Wait for the annual tenant survey to confirm it','Send every resident a leaflet on ventilation','Ask the repair crews what they are seeing, fix a sample of homes early, and track whether complaints fall','Commission a two-year study of damp across the city'],c:2,
+  f:'The strongest response senses, interprets and adjusts: ask the repair crews what they see, fix a sample of homes early, and track whether complaints fall. It acts small and early, and learns from the result. Waiting for the annual survey and commissioning a long study both meet the problem later, nearer the crisis. A leaflet acts without interpreting, and puts the cause on residents before anyone has looked.'},
+ {g:'Adapting',t:'Which description of adaptive capacity is closest to the one in this section?',o:['How fast a city can build new infrastructure','How much reserve funding a city holds for emergencies','A city’s ability to sense early signals, interpret them and adjust before a crisis forces it to','How well a city recovers after a disaster'],c:2,
+  f:'Adaptive capacity is a city’s ability to sense early signals, interpret them and adjust before a crisis forces it to. It decides whether a problem is met at the weak signal or at the crisis. Building speed and reserve funds are resources a city can use, and recovery describes what happens after the crisis; none of them says whether the city noticed in time.'},
+ {g:'The index',t:'Between 2020 and 2024, the Foundational pillar rose in every type of city, while the Integrator pillar moved by less than one point in every type. What does this suggest for someone planning change?',o:['Integrator does not matter much','Parts of a city move at different speeds, so it helps to know which is which before choosing where to start','Foundational problems are now solved','The index cannot be trusted'],c:1,
+  f:'It suggests that parts of a city move at different speeds, so it helps to know which is which before choosing where to start. How well institutions work together changes slowly everywhere, which makes it harder, and more important to plan for. A slow pillar can matter a great deal, Foundational rose from very different starting points and is far from solved, and steady patterns across six types are a sign the index is picking up something real.'}];
+const RT=[0,0,2,0,2,1,3,1],ROT=i=>[0,1,2,3].map(p=>(p-RT[i]+4)%4);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s2_quiz',ROLEKEY='caa_role',N=Q.length;
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={a:Array(N).fill(null)};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function draw(){
+  $('#qs').innerHTML=Q.map((q,i)=>{const a=S.a[i];return `<div class="qq"><div class="k">Question ${i+1} of ${N}<span class="tag2">${q.g}</span></div><h3>${q.t}</h3>${ROT(i).map(j=>[q.o[j],j]).map(([o,j])=>`<button type="button" class="op${a!=null?(j===q.c?' ok':(j===a?' no':'')):''}" data-q="${i}" data-o="${j}" aria-pressed="${a===j}"${a!=null?' disabled':''}>${o}</button>`).join('')}${a!=null?`<div class="auto"><b>${a===q.c?'Right.':'Not quite.'}</b> ${q.f}</div>`:''}</div>`}).join('');
+  $$('.op').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(S.a[i]!=null)return;S.a[i]=+b.dataset.o;save();draw()});
+  const done=S.a.filter(x=>x!=null).length;
+  if(done<N){$('#res').innerHTML=`<p class="muted" style="margin:0">${done} of ${N} answered. Your result appears when all ${N} are done.</p>`;return}
+  const sc=S.a.reduce((s,x,i)=>s+(x===Q[i].c?1:0),0);
+  const p=sc>=7?['You read loops','You see loops, delays and quiet signals where others see separate events. The next section asks where in a loop to act.']:sc>=4?['The loops are taking shape','You have most of it. Look again at the explanations you got wrong: they usually turn on a delay, or a signal hiding beneath an average.']:['Worth another look','Rewatch the two videos on loops and signals, then try Loop Tracer with your own problem. The ideas land faster with a real example.'];
+  $('#res').innerHTML=`<div class="panel"><h3>${p[0]}</h3><div class="bar"><i style="width:${sc/N*100}%"></i></div><p class="small muted">${sc} of ${N} correct</p><p>${p[1]}</p><p style="margin:0"><strong>${ROLES[role]}:</strong> ${role==='inside'?'Bring the loop you drew in Loop Tracer to your next team meeting, and ask where the delay sits.':'In the next report you read, find one figure that moved against its headline, and ask the city about it.'}</p></div>`;
 }
-function nxt(n){
-  document.getElementById('q'+(n-1)).classList.remove('active');
-  document.getElementById('q'+n).classList.add('active');
-  document.getElementById('pc').textContent='Question '+(n+1)+' of 7';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function showR(){
-  document.getElementById('q6').classList.remove('active');
-  document.getElementById('pf').style.width='100%';
-  document.getElementById('pc').textContent='Complete';
-  const score=ua.filter(Boolean).length;
-  document.getElementById('sn').textContent=score;
-  let title,sub,label,lstyle,insight,forward;
-  if(score>=6){
-    title='Strong systems thinker';sub='You\'re already reading the city as a living system.';
-    label='🌱 Systems thinker';lstyle='background:var(--teal-light);color:var(--teal-dark)';
-    insight='You have a solid grasp of feedback loops, interdependence, and why weak signals matter more than crises. <strong>Section 03 will put this understanding to work</strong> — moving from seeing systems to intervening in them intelligently.';
-    forward='<strong>Your next step:</strong> In Section 03, focus on the three shifts. You already see the system — now learn to find the leverage point inside it.';
-  } else if(score>=4){
-    title='Developing systems awareness';sub='The key concepts are landing — some edges still to sharpen.';
-    label='🔄 Developing';lstyle='background:var(--amber-pale);color:var(--amber-dark)';
-    insight='You\'re building a solid foundation. The concepts of feedback loops and interdependence are becoming clear. <strong>The distinction between symptom-level and structural intervention</strong> is the most important edge to sharpen — it will matter a lot in Section 03.';
-    forward='<strong>Your next step:</strong> Before moving to Section 03, revisit the idea of adaptive capacity — it connects everything you\'ve learned here.';
-  } else {
-    title='The shift is beginning';sub='These ideas take time. You\'re in the right place.';
-    label='⚙️ Building foundations';lstyle='background:var(--purple-pale);color:var(--purple-dark)';
-    insight='Systems thinking is genuinely counter-intuitive at first — you\'re trained to see problems and fix them. The shift to seeing patterns and understanding structures takes repetition. <strong>This is exactly what the next sections are built for.</strong>';
-    forward='<strong>Your next step:</strong> Consider revisiting the Section 02 bonus material before continuing — the Living System mapping tool will make the concepts more tangible.';
-  }
-  document.getElementById('rt').textContent=title;
-  document.getElementById('rs').textContent=sub;
-  document.getElementById('ml').textContent=label;
-  document.getElementById('ml').style.cssText=lstyle+';padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;';
-  document.getElementById('ri').innerHTML=insight;
-  document.getElementById('fs').innerHTML=forward;
-  document.getElementById('rv').innerHTML=qs.map((q,i)=>`<div class="ritem"><span class="rdot ${ua[i]?'dot-c':'dot-w'}"></span><span class="rq">${q.s}</span></div>`).join('');
-  document.getElementById('res').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+$('#reset').onclick=()=>{S={a:Array(N).fill(null)};save();draw();scrollTo(0,0)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-
-<!-- PDF DOWNLOAD BAR -->
-<div class="pdf-bar">
-  <span class="pdf-bar-text"><strong>Cities Are Alive</strong> · Dr. Fatime Barbara Hegyi &nbsp;·&nbsp; <a href="https://fatimebarbara.vision/learning-hub/" style="color:rgba(255,255,255,0.7);text-decoration:none;">fatimebarbara.vision/learning-hub</a></span>
-  <button class="pdf-btn" onclick="window.print()">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-    Download as PDF
-  </button>
-</div>
-
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
