@@ -1,720 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Living City Starter Guide</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1 · Two Lenses · Cities Are Alive</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --teal-dark: #15503c;
-    --teal-mid: #b04522;
-    --teal-light: #efe8da;
-    --teal-pale: #f8f5ee;
-    --amber-mid: #EF9F27;
-    --amber-dark: #BA7517;
-    --coral-mid: #D85A30;
-    --purple-mid: #534AB7;
-    --text-dark: #0e3b2c;
-    --text-mid: #2e4a3f;
-    --text-light: #5a6860;
-    --bg: #FAFAF8;
-    --white: #fff;
-    --border: rgba(5,30,22,0.08);
-  }
-
-  body {
-    font-family: 'Work Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text-dark);
-    line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  header {
-    background: var(--teal-dark);
-    padding: 3rem 2rem 2.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  header::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -60px;
-    width: 220px; height: 220px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-  }
-
-  header::after {
-    content: '';
-    position: absolute;
-    bottom: -40px; left: 10%;
-    width: 140px; height: 140px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.03);
-  }
-
-  .header-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
-
-  .course-tag {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.65);
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  header h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: #fff;
-    line-height: 1.2;
-    margin-bottom: 0.75rem;
-  }
-
-  header h1 em { font-style: italic; color: #de8a68; }
-
-  header p {
-    color: rgba(255,255,255,0.75);
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 480px;
-  }
-
-  .section-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.85);
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    font-weight: 400;
-  }
-
-  main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-
-  .intro-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2.5rem;
-    border-left: 4px solid var(--teal-mid);
-  }
-
-  .intro-card p { color: var(--text-mid); font-size: 0.97rem; }
-
-  .intro-card strong { color: var(--teal-dark); }
-
-  .phase-nav {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .phase-btn {
-    padding: 8px 18px;
-    border-radius: 24px;
-    border: 1.5px solid var(--border);
-    background: var(--white);
-    font-family: 'Work Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text-mid);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .phase-btn:hover { border-color: var(--teal-mid); color: var(--teal-dark); }
-
-  .phase-btn.active {
-    background: var(--teal-dark);
-    border-color: var(--teal-dark);
-    color: #fff;
-    font-weight: 500;
-  }
-
-  .phase-panel { display: none; }
-  .phase-panel.active { display: block; }
-
-  .flip-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 2rem;
-  }
-
-  @media (max-width: 520px) { .flip-grid { grid-template-columns: 1fr; } }
-
-  .flip-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.5rem;
-    cursor: pointer;
-    transition: all 0.25s;
-    position: relative;
-    min-height: 140px;
-  }
-
-  .flip-card:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
-
-  .flip-card .front, .flip-card .back {
-    transition: opacity 0.3s;
-  }
-
-  .flip-card.revealed .front { display: none; }
-  .flip-card.revealed .back { display: block; }
-  .flip-card .back { display: none; }
-
-  .flip-card .icon {
-    font-size: 22px;
-    margin-bottom: 0.75rem;
-    display: block;
-  }
-
-  .flip-card h4 {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-dark);
-    margin-bottom: 0.4rem;
-  }
-
-  .flip-card p {
-    font-size: 0.82rem;
-    color: var(--text-light);
-    line-height: 1.5;
-  }
-
-  .flip-card .back h4 { color: var(--teal-dark); }
-
-  .flip-card .back p { color: var(--text-mid); }
-
-  .tap-hint {
-    font-size: 11px;
-    color: var(--teal-mid);
-    position: absolute;
-    bottom: 10px;
-    right: 14px;
-    opacity: 0.7;
-  }
-
-  .flip-card.revealed .tap-hint { opacity: 0; }
-
-  .compare-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 2rem;
-  }
-
-  .compare-table th {
-    font-size: 0.8rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 10px 14px;
-    text-align: left;
-  }
-
-  .compare-table th:first-child { color: var(--text-light); }
-  .compare-table th:nth-child(2) { color: var(--coral-mid); background: #FBF0EC; border-radius: 8px 8px 0 0; }
-  .compare-table th:nth-child(3) { color: var(--teal-dark); background: var(--teal-light); border-radius: 8px 8px 0 0; }
-
-  .compare-table td {
-    padding: 10px 14px;
-    font-size: 0.87rem;
-    border-top: 1px solid var(--border);
-    vertical-align: top;
-  }
-
-  .compare-table td:first-child {
-    font-weight: 500;
-    color: var(--text-mid);
-    font-size: 0.82rem;
-  }
-
-  .compare-table td:nth-child(2) { background: #FBF0EC; color: #7a3322; }
-  .compare-table td:nth-child(3) { background: var(--teal-pale); color: var(--teal-dark); }
-
-  .reflection-box {
-    background: linear-gradient(135deg, #f8f5ee, #EAF7FF);
-    border: 1px solid #B5D4F4;
-    border-radius: 16px;
-    padding: 2rem;
-    margin-top: 1.5rem;
-  }
-
-  .reflection-box h3 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem;
-    color: var(--teal-dark);
-    margin-bottom: 1.2rem;
-  }
-
-  .reflection-box ol {
-    padding-left: 1.2rem;
-  }
-
-  .reflection-box li {
-    font-size: 0.92rem;
-    color: var(--text-mid);
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-
-  .reflection-box li strong { color: var(--teal-dark); }
-
-  .walk-steps {
-    counter-reset: step;
-    list-style: none;
-    padding: 0;
-    margin-bottom: 2rem;
-  }
-
-  .walk-steps li {
-    counter-increment: step;
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-    align-items: flex-start;
-  }
-
-  .walk-steps li::before {
-    content: counter(step);
-    min-width: 32px;
-    height: 32px;
-    background: var(--teal-dark);
-    color: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .walk-steps li p {
-    font-size: 0.92rem;
-    color: var(--text-mid);
-    line-height: 1.6;
-  }
-
-  .walk-steps li strong { color: var(--text-dark); font-weight: 500; }
-
-  .signal-detector {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-
-  .signal-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-
-  .signal-row:last-child { border-bottom: none; }
-  .signal-row:hover { background: var(--teal-pale); }
-
-  .signal-row.expanded { background: var(--teal-light); }
-
-  .signal-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .dot-weak { background: #B4B2A9; }
-  .dot-pattern { background: var(--amber-mid); }
-  .dot-system { background: var(--teal-mid); }
-
-  .signal-label {
-    flex: 1;
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: var(--text-dark);
-  }
-
-  .signal-expand {
-    font-size: 18px;
-    color: var(--text-light);
-    transition: transform 0.2s;
-  }
-
-  .signal-row.expanded .signal-expand { transform: rotate(45deg); color: var(--teal-dark); }
-
-  .signal-detail {
-    display: none;
-    padding: 0 16px 16px 40px;
-    font-size: 0.85rem;
-    color: var(--text-mid);
-    line-height: 1.6;
-    background: var(--teal-pale);
-  }
-
-  .signal-detail.show { display: block; }
-
-  .signal-detail em { color: var(--teal-dark); font-style: normal; font-weight: 500; }
-
-  .legend {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--text-light);
-  }
-
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.4rem;
-    color: var(--text-dark);
-    margin-bottom: 0.75rem;
-  }
-
-  .section-sub {
-    font-size: 0.9rem;
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-  }
-
-  .progress-bar-wrap {
-    background: var(--border);
-    height: 4px;
-    border-radius: 4px;
-    margin-bottom: 2rem;
-    overflow: hidden;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--teal-mid);
-    border-radius: 4px;
-    transition: width 0.4s ease;
-  }
-
-  .cta-strip {
-    background: var(--teal-dark);
-    border-radius: 14px;
-    padding: 1.75rem 2rem;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-top: 2.5rem;
-  }
-
-  .cta-strip p { font-size: 0.95rem; opacity: 0.9; max-width: 420px; }
-
-  .cta-strip strong { display: block; font-size: 1.1rem; margin-bottom: 4px; opacity: 1; }
-
-  .cta-btn {
-    background: rgba(255,255,255,0.15);
-    border: 1.5px solid rgba(255,255,255,0.35);
-    color: #fff;
-    padding: 10px 22px;
-    border-radius: 24px;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.2s;
-  }
-
-  .cta-btn:hover { background: rgba(255,255,255,0.25); }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.m{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;font:500 14px var(--sans)}
+.m b{display:block;font:600 20px var(--serif)}.m.up b{color:#2c5a12}.m.dn b{color:#9a3a1a}
+.m small{color:var(--muted)}
+.walk{display:grid;grid-template-columns:1fr 1.6fr;gap:6px 12px;align-items:start}
+.walk .q{font:600 14px var(--sans);color:var(--teal-dark);padding-top:8px}.walk .q small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+.walk input{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+@media (max-width:680px){.pair,.walk{grid-template-columns:1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <span class="course-tag">Cities Are Alive · Section 01</span>
-    <div class="section-badge">📖 Bonus Material</div>
-    <h1>The Living City<br><em>Starter Guide</em></h1>
-    <p>Seeing your city through a new lens — before the journey begins.</p>
-  </div>
-</header>
-
-<main>
-  <div class="intro-card">
-    <p>This guide is your first act of perception. Before we talk about systems, flows, and feedback loops — we need to <strong>shift the lens</strong> through which you see the city around you. Most of us were trained to see cities as machines. This guide invites you to start seeing them as something far more alive.</p>
-  </div>
-
-  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:33%"></div></div>
-
-  <nav class="phase-nav" role="tablist">
-    <button class="phase-btn active" onclick="showPhase(0)" role="tab">1 · The lens shift</button>
-    <button class="phase-btn" onclick="showPhase(1)" role="tab">2 · City walk</button>
-    <button class="phase-btn" onclick="showPhase(2)" role="tab">3 · Signal practice</button>
-  </nav>
-
-  <!-- PHASE 0: THE LENS SHIFT -->
-  <div class="phase-panel active" id="phase0">
-    <h2 class="section-title">Two ways of seeing</h2>
-    <p class="section-sub">Tap each card to reveal how the living systems lens changes what you see.</p>
-
-    <div class="flip-grid">
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="front">
-          <span class="icon">🚦</span>
-          <h4>Traffic congestion</h4>
-          <p>Machine view: a capacity problem. Build more lanes.</p>
-        </div>
-        <div class="back">
-          <span class="icon">🔄</span>
-          <h4>A feedback loop signal</h4>
-          <p>Living systems view: congestion reveals misaligned land use, mobility habits, and governance silos — not just missing infrastructure.</p>
-        </div>
-        <span class="tap-hint">tap to reveal →</span>
-      </div>
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="front">
-          <span class="icon">🏚️</span>
-          <h4>Declining neighbourhood</h4>
-          <p>Machine view: needs investment and renovation.</p>
-        </div>
-        <div class="back">
-          <span class="icon">🌱</span>
-          <h4>A system under stress</h4>
-          <p>Living systems view: a pattern produced by eroded trust, depleted social infrastructure, and institutional neglect — compounding over time.</p>
-        </div>
-        <span class="tap-hint">tap to reveal →</span>
-      </div>
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="front">
-          <span class="icon">📊</span>
-          <h4>Rising crime statistics</h4>
-          <p>Machine view: a safety problem requiring enforcement.</p>
-        </div>
-        <div class="back">
-          <span class="icon">💬</span>
-          <h4>A trust indicator</h4>
-          <p>Living systems view: an emergent pattern from fragile community bonds, unequal access to opportunity, and depleted civic dignity.</p>
-        </div>
-        <span class="tap-hint">tap to reveal →</span>
-      </div>
-      <div class="flip-card" onclick="flipCard(this)">
-        <div class="front">
-          <span class="icon">🌡️</span>
-          <h4>Urban heat island</h4>
-          <p>Machine view: a climate problem solved with shade and cooling.</p>
-        </div>
-        <div class="back">
-          <span class="icon">🌿</span>
-          <h4>A governance symptom</h4>
-          <p>Living systems view: an outcome of fragmented green space policy, infrastructure lock-in, and decades of decisions that prioritised speed over sustainability.</p>
-        </div>
-        <span class="tap-hint">tap to reveal →</span>
-      </div>
-    </div>
-
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th>Dimension</th>
-          <th>City as machine</th>
-          <th>City as living system</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Core question</td><td>How do we fix this?</td><td>What pattern is producing this?</td></tr>
-        <tr><td>Success metric</td><td>Outputs delivered</td><td>Long-term resilience built</td></tr>
-        <tr><td>View of citizens</td><td>Users of services</td><td>Co-creators of outcomes</td></tr>
-        <tr><td>Decision logic</td><td>Linear cause-effect</td><td>Feedback loops &amp; adaptation</td></tr>
-        <tr><td>Response to failure</td><td>Fix the broken part</td><td>Understand the system producing it</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- PHASE 1: CITY WALK -->
-  <div class="phase-panel" id="phase1">
-    <h2 class="section-title">The Living City Walk</h2>
-    <p class="section-sub">Next time you walk through your city, use these five observation lenses. Each one trains a different kind of urban perception.</p>
-
-    <ul class="walk-steps">
-      <li>
-        <p><strong>Look for flows, not buildings.</strong> Where are people moving? Where do they slow down? Where do goods, energy, and information travel? The city's intelligence lives in movement, not structure.</p>
-      </li>
-      <li>
-        <p><strong>Notice what's missing.</strong> Whose face is absent from this space? Which languages aren't spoken here? What kind of economic activity has been pushed out? Gaps reveal system choices.</p>
-      </li>
-      <li>
-        <p><strong>Find the feedback loops.</strong> Choose one behaviour you observe — a street avoided, a park empty at noon — and ask: what is producing this, and what is it reinforcing?</p>
-      </li>
-      <li>
-        <p><strong>Look for interdependence.</strong> Pick any visible urban challenge. Now identify three other city systems it is connected to. Housing connects to mobility connects to health connects to trust.</p>
-      </li>
-      <li>
-        <p><strong>Notice the emotions.</strong> The emotional climate of a neighbourhood is data. Is there tension? Ease? Pride? Resignation? These are not soft observations — they are systemic signals.</p>
-      </li>
-    </ul>
-
-    <div class="reflection-box">
-      <h3>After your walk — reflect</h3>
-      <ol>
-        <li>What is one thing you saw differently through these lenses that you would have previously overlooked?</li>
-        <li>What does the emotional tone of the space you observed tell you about the <strong>underlying system</strong>?</li>
-        <li>If you were a city leader, what is one question this observation would make you ask?</li>
-      </ol>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 1 · Bonus Material</div>
+  <h1>Two Lenses<span class="pq">Read one city two ways, then your own</span></h1>
+  <p class="lede">Most of us were trained to see a city as a machine, with separate parts to fix. This course adds a second lens: the city as a living system, where everything moves and every action produces a response. Start with the pair of figures from the video. Then open four problems that keep coming back, and read one of your own both ways. Finish with a short walk through your city. Allow 15 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
     </div>
   </div>
+  <div class="bridge">From the welcome video: read two figures one at a time and you get two reports. Read them together and a question appears.</div>
 
-  <!-- PHASE 2: SIGNAL PRACTICE -->
-  <div class="phase-panel" id="phase2">
-    <h2 class="section-title">Reading the signals</h2>
-    <p class="section-sub">Living cities communicate through signals. Learn to distinguish noise from pattern from systemic truth. Tap each signal to understand what it reveals.</p>
-
-    <div class="legend">
-      <div class="legend-item"><span class="signal-dot dot-weak"></span> Weak signal</div>
-      <div class="legend-item"><span class="signal-dot dot-pattern"></span> Emerging pattern</div>
-      <div class="legend-item"><span class="signal-dot dot-system"></span> Systemic signal</div>
+  <section class="card">
+    <h2>1 · The same cities, moving two ways</h2>
+    <p class="small muted" style="margin:0">Europe’s largest capital cities, on average, 2020 to 2024</p>
+    <div class="pair">
+      <div class="m up"><b>Cleaner air</b>Less nitrogen dioxide<br><small>Among the measures that improved most</small></div>
+      <div class="m up"><b>More green</b>More people living in green areas<br><small>Among the measures that improved most</small></div>
+      <div class="m dn"><b>More driving</b>More people name the car as their main way to travel<br><small>Among the measures that worsened most</small></div>
+      <div class="m dn"><b>Less transit</b>Fewer name public transport or train<br><small>Among the measures that worsened most</small></div>
     </div>
+    <div class="brk" id="lens" style="grid-template-columns:1fr 1fr"></div>
+    <div id="lpanel"></div>
+  </section>
 
-    <div class="signal-detector">
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-weak"></span>
-        <span class="signal-label">A local café closes after 10 years</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">Alone, this is just change. But if 3–4 similar closures happen in one neighbourhood within 12 months — especially in anchor businesses — you may be observing the early signal of a <em>trust and vitality loop collapsing</em>. The weak signal is the single café. The systemic signal is the pattern of what's replacing it.</div>
+  <section class="card">
+    <h2>2 · Four problems that come back</h2>
+    <p class="small muted" style="margin:0">Open one. The machine lens finds a fix. The living lens asks what keeps producing the problem.</p>
+    <div class="brk" id="prb" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div id="ppanel"></div>
+  </section>
 
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-pattern"></span>
-        <span class="signal-label">More parents driving children to school</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">This emerging pattern tells you something about <em>perceived street safety, trust in public space, and community cohesion</em>. It also feeds a reinforcing loop: more cars → less safe streets → even fewer children walking → even more cars. Intelligent cities intervene at the loop, not just the symptom.</div>
+  <section class="card">
+    <h2>3 · Your problem, both ways</h2>
+    <label class="f" for="prob">A problem that keeps coming back in a city you know</label>
+    <textarea id="prob" placeholder="Every summer, the same three streets flood after heavy rain."></textarea>
+    <label class="f" for="mq">The machine question: what would you fix?</label>
+    <textarea id="mq" placeholder="Which drains need replacing, and who pays?"></textarea>
+    <label class="f" for="lq">The living question: what keeps producing it?</label>
+    <textarea id="lq" placeholder="What changed upstream: more paved yards, fewer trees, building on old wetland?"></textarea>
+    <div class="auto" id="hint"></div>
+  </section>
 
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-system"></span>
-        <span class="signal-label">Long-term residents leaving a neighbourhood</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">This is a systemic signal of <em>displacement and dignity depletion</em>. It indicates that housing, economic, or social pressures have reached a tipping point. The city's adaptive capacity in this area is collapsing. By the time this becomes visible in data, the feedback loop has been running for years.</div>
+  <section class="card">
+    <h2>4 · The living city walk</h2>
+    <p class="small muted" style="margin:0 0 8px">Next time you walk through your city, or the city you work for, write one line for each lens.</p>
+    <div class="walk" id="walk"></div>
+  </section>
 
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-weak"></span>
-        <span class="signal-label">Fewer people using a city park on weekends</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">This weak signal could indicate dozens of things. Rather than assuming, a systems thinker asks: <em>what changed in the surrounding system?</em> A new shopping mall nearby? Rising insecurity? Changed demographics? Changed programming? One observation opens a web of questions.</div>
+  <section class="card">
+    <h2>Your first living-city reading</h2>
+    <p class="small muted">Keep it. The final section asks you to come back to this problem.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-pattern"></span>
-        <span class="signal-label">Declining voter turnout in local elections</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">This emerging pattern is a <em>trust indicator</em>. It signals that residents feel their participation has little effect on outcomes — a sign of institutional distance. In a living systems model, this is not a communication problem. It is a governance intelligence problem. The system is not processing citizen feedback effectively.</div>
-
-      <div class="signal-row" onclick="toggleSignal(this)">
-        <span class="signal-dot dot-system"></span>
-        <span class="signal-label">Rising numbers of informal economy workers</span>
-        <span class="signal-expand">+</span>
-      </div>
-      <div class="signal-detail">A systemic signal of <em>foundational intelligence failing</em>: the formal economy is not absorbing people. This could trace back to educational mismatch, regulatory barriers, lack of digital access, or eroded institutional trust. The informal economy is the city's adaptive response to a system that isn't working for everyone.</div>
-    </div>
-
-    <div class="reflection-box">
-      <h3>Your signal practice</h3>
-      <ol>
-        <li>In your own city or context — what is one observation you've made recently that you initially dismissed as noise? What pattern might it be part of?</li>
-        <li>Think of a "visible" urban problem in your city. What is one <strong>weak signal</strong> that might have been visible 5–10 years before the problem became obvious?</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="cta-strip">
-    <div>
-      <strong>Ready for Section 02?</strong>
-      <p>You've shifted the lens. Now it's time to understand what's actually moving inside the living city — flows, loops, and the intelligence hidden in interdependence.</p>
-    </div>
-    <button class="cta-btn">Continue to Cities as Living Systems →</button>
-  </div>
-
-</main>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. The figures are averages for the sixteen capital metropolises in the City Intelligence Index, version 1. They show which measures moved most, and say nothing about causes.</p>
+</div>
 
 <script>
-  function showPhase(index) {
-    document.querySelectorAll('.phase-panel').forEach((p, i) => {
-      p.classList.toggle('active', i === index);
-    });
-    document.querySelectorAll('.phase-btn').forEach((b, i) => {
-      b.classList.toggle('active', i === index);
-    });
-    const progress = [33, 66, 100];
-    document.getElementById('progressBar').style.width = progress[index] + '%';
-  }
-
-  function flipCard(card) {
-    card.classList.toggle('revealed');
-  }
-
-  function toggleSignal(row) {
-    const detail = row.nextElementSibling;
-    const isOpen = row.classList.contains('expanded');
-    document.querySelectorAll('.signal-row').forEach(r => r.classList.remove('expanded'));
-    document.querySelectorAll('.signal-detail').forEach(d => d.classList.remove('show'));
-    if (!isOpen) {
-      row.classList.add('expanded');
-      detail.classList.add('show');
-    }
-  }
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const LENS=[
+ {n:'The machine reading',t:'Two departments, two reports. Environment reports cleaner air and more green: a success. Transport reports more driving and fewer passengers: a concern, with its own plan for more buses or new lanes.',q:'What does each department need to fix?',inside:'Look for the place where two of your reports describe the same people, and nobody reads them together.',outside:'Look for figures you have only ever reported on their own, in separate chapters.'},
+ {n:'The living reading',t:'One city, moving two ways at once. What connects them? Did people leave crowded buses in 2020 and stay in their cars? Did cleaner engines clear the air while more cars filled the streets? The data does not say which. It tells you where to look, and which two teams should be in the same room.',q:'What pattern links these figures?',inside:'Put the two figures on one page at your next meeting and ask the two teams what links them.',outside:'Before you explain one figure, ask which other figure moved in the same years.'}];
+const P=[
+ {n:'Congestion that returns',m:'Widen the road or add a lane.',back:'Within a few years, the traffic is back.',l:'Easier driving draws more trips, new homes further out and more cars. Each fix feeds the pattern it was meant to end.',q:['Flows: who is travelling, from where, and why by car?','Loops: what does each new lane make easier, and for whom?','Weak signals: where did traffic grow first?']},
+ {n:'A “forgotten” neighbourhood',m:'Renovate the buildings and fund new services.',back:'Shops still close, families still leave, the label stays.',l:'Fewer people mean fewer shops, fewer shops mean fewer reasons to stay. Trust and attention drain away together.',q:['Flows: who is leaving, and who is arriving?','Loops: what does each closure make more likely?','Who is missing: whose voice never reaches the city hall?']},
+ {n:'Heat in the same streets',m:'Install shade and cooling points.',back:'Each summer is hotter on the same streets.',l:'Paved surfaces, few trees and dense traffic store heat. The people least able to escape it live there longest.',q:['Flows: where does heat build, and where does it leave?','Loops: what did past building rules make more common?','Who is missing: who cannot leave the street on a hot day?']},
+ {n:'Trust that keeps falling',m:'Run a communication campaign.',back:'Turnout and satisfaction keep sliding.',l:'Each request that goes unanswered teaches people that asking changes nothing. Fewer ask, and the city hears less.',q:['Flows: which requests reach the city, and which get lost?','Loops: what happens to people who complain twice?','Weak signals: which figure fell first?']}];
+const W=[['Flows','Where are people, goods and information moving? Where do they slow down?'],['What is missing','Who is absent? Which activity has left?'],['Wear and care','What is worn, and what is clearly looked after? By whom?'],['Small changes','What is new since last year: a shop, a habit, a sign?'],['Responses','Where has the city reacted to something people did?']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s1_bm1',ROLEKEY='caa_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+const blank=()=>({l:1,p:0,prob:'',mq:'',lq:'',w:['','','','','']});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function lens(){
+  $('#lens').innerHTML=LENS.map((x,i)=>`<button type="button" data-l="${i}" aria-pressed="${S.l===i}">${x.n}</button>`).join('');
+  $$('[data-l]').forEach(b=>b.onclick=()=>{S.l=+b.dataset.l;save();lens()});
+  const x=LENS[S.l];
+  $('#lpanel').innerHTML=`<div class="panel"><h3>${x.q}</h3><p>${x.t}</p><p style="margin:0"><strong>${ROLES[role]}:</strong> ${x[role]}</p></div>`;
+}
+function prob(){
+  $('#prb').innerHTML=P.map((x,i)=>`<button type="button" data-p="${i}" aria-pressed="${S.p===i}">${x.n}</button>`).join('');
+  $$('[data-p]').forEach(b=>b.onclick=()=>{S.p=+b.dataset.p;save();prob()});
+  const x=P[S.p];
+  $('#ppanel').innerHTML=`<div class="panel"><h3>${x.n}</h3><p><b>Machine lens:</b> ${x.m} <i>${x.back}</i></p><p><b>Living lens:</b> ${x.l}</p><p><b>Questions to ask first:</b></p><ul style="margin:0 0 8px;padding-left:20px">${x.q.map(q=>`<li>${q}</li>`).join('')}</ul><p style="margin:0"><strong>${ROLES[role]}:</strong> ${role==='inside'?'Pick the question your team has never asked about this problem, and ask it this month.':'Pick the question the reports you read never answer, and ask the city for it.'}</p></div>`;
+}
+function hint(){
+  const has=S.lq.trim().length>10;
+  $('#hint').innerHTML=has?`<b>A good living question</b> names something that moves, a loop or a person missing from the picture. Does yours? If it names only a part to fix, try starting with “What keeps…” or “Who…”.`:`<b>Stuck?</b> Use one of the questions from part 2: flows, loops, weak signals, or who is missing.`;
+}
+function walk(){
+  $('#walk').innerHTML=W.map(([a,b],i)=>`<div class="q">${a}<small>${b}</small></div><input data-w="${i}" aria-label="${a}" value="${(S.w[i]||'').replace(/"/g,'&quot;')}">`).join('');
+  $$('[data-w]').forEach(x=>x.oninput=e=>{S.w[+x.dataset.w]=e.target.value;save();note()});
+}
+function note(){
+  $('#note').textContent=`My first living-city reading · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+The problem that keeps coming back: ${S.prob.trim()||'…'}
+The machine question: ${S.mq.trim()||'…'}
+The living question: ${S.lq.trim()||'…'}
+From my walk:
+${W.map(([a],i)=>'  '+a+': '+((S.w[i]||'').trim()||'…')).join('\n')}`;
+}
+function draw(){lens();prob();$('#prob').value=S.prob;$('#mq').value=S.mq;$('#lq').value=S.lq;hint();walk();note()}
+['prob','mq','lq'].forEach(k=>$('#'+k).oninput=e=>{S[k]=e.target.value;save();if(k==='lq')hint();note()});
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S=blank();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
