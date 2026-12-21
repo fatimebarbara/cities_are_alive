@@ -1,524 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Design Your City Intelligence Pathway</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5 · Your First Intelligent Intervention · Cities Are Alive</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --teal: #b04522; --teal-dark: #15503c; --teal-deep: #061e16;
-    --teal-light: #efe8da; --teal-pale: #f8f5ee;
-    --amber: #EF9F27; --amber-pale: #FAEEDA; --amber-dark: #BA7517;
-    --purple: #534AB7; --purple-pale: #EEEDFE; --purple-dark: #3C3489;
-    --coral: #D85A30; --coral-pale: #FAECE7;
-    --text-dark: #0e3b2c; --text-mid: #2e4a3f; --text-light: #6b7770;
-    --bg: #f8f5ee; --white: #fff; --border: rgba(5,30,22,0.08);
-  }
-  body { font-family: 'Work Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.7; }
 
-  header {
-    background: var(--teal-deep);
-    padding: 3rem 2rem 2.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 40px,
-      rgba(255,255,255,0.012) 40px,
-      rgba(255,255,255,0.012) 80px
-    );
-  }
-  .header-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
-  .course-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-bottom: 1rem; }
-  .section-badge { display: inline-flex; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 1.5rem; }
-  header h1 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem,4vw,2.7rem); color: #fff; line-height: 1.2; margin-bottom: 0.75rem; }
-  header h1 em { font-style: italic; color: #de8a68; }
-  header p { color: rgba(255,255,255,0.65); font-size: 0.95rem; font-weight: 300; max-width: 500px; }
-
-  main { max-width: 700px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-
-  .pathway-steps {
-    display: flex;
-    gap: 0;
-    margin-bottom: 2.5rem;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .pathway-step-btn {
-    flex: 1;
-    padding: 12px 8px;
-    border: none;
-    background: none;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 11px;
-    color: var(--text-light);
-    cursor: pointer;
-    border-right: 1px solid var(--border);
-    transition: all 0.2s;
-    text-align: center;
-    position: relative;
-  }
-  .pathway-step-btn:last-child { border-right: none; }
-  .pathway-step-btn.done::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 10%; right: 10%;
-    height: 3px;
-    background: var(--teal);
-    border-radius: 3px 3px 0 0;
-  }
-  .pathway-step-btn.active {
-    background: var(--teal-deep);
-    color: #fff;
-    font-weight: 500;
-  }
-  .pathway-step-btn .snum { display: block; font-size: 15px; font-weight: 500; margin-bottom: 2px; }
-
-  .step-panel { display: none; animation: slideIn 0.3s ease; }
-  .step-panel.active { display: block; }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
-
-  .step-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-  }
-
-  .step-card-top {
-    background: var(--teal-deep);
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    color: #fff;
-  }
-
-  .step-orb {
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-
-  .step-card-top h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: 3px; }
-  .step-card-top p { font-size: 0.82rem; opacity: 0.7; }
-
-  .step-card-body { padding: 1.75rem 2rem; }
-
-  .anchor-card {
-    background: var(--teal-pale);
-    border: 1px solid #de8a68;
-    border-radius: 14px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .anchor-card h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); margin-bottom: 0.5rem; font-weight: 500; }
-  .anchor-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
-
-  .field-label {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text-mid);
-    margin-bottom: 6px;
-    margin-top: 1rem;
-  }
-  .field-label:first-of-type { margin-top: 0; }
-
-  textarea.pathway-field {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 0.88rem;
-    color: var(--text-dark);
-    resize: vertical;
-    min-height: 72px;
-    background: var(--bg);
-    outline: none;
-    transition: border-color 0.2s;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-  textarea.pathway-field:focus { border-color: var(--teal); background: #fff; }
-
-  .commit-choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 1.25rem;
-  }
-
-  .commit-btn {
-    padding: 7px 16px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: var(--white);
-    font-family: 'Work Sans', sans-serif;
-    font-size: 12px;
-    color: var(--text-mid);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .commit-btn:hover { border-color: var(--teal); }
-  .commit-btn.selected { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
-
-  .nav-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 1.5rem;
-  }
-
-  .btn-back {
-    padding: 10px 20px;
-    border-radius: 24px;
-    border: 1.5px solid var(--border);
-    background: none;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 13px;
-    color: var(--text-mid);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-back:hover { border-color: var(--teal); color: var(--teal-dark); }
-
-  .btn-next {
-    padding: 10px 24px;
-    border-radius: 24px;
-    border: none;
-    background: var(--teal-dark);
-    font-family: 'Work Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn-next:hover { background: var(--teal); }
-
-  /* FINAL PATHWAY CARD */
-  .pathway-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    overflow: hidden;
-  }
-
-  .pathway-card-header {
-    background: var(--teal-deep);
-    padding: 2rem;
-    color: #fff;
-    text-align: center;
-  }
-
-  .pathway-card-header h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 1.6rem;
-    margin-bottom: 6px;
-  }
-
-  .pathway-card-header p { opacity: 0.65; font-size: 0.85rem; }
-
-  .pathway-timeline { padding: 2rem; }
-
-  .timeline-node {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 1.75rem;
-    position: relative;
-  }
-
-  .timeline-node:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    left: 19px;
-    top: 40px;
-    bottom: -20px;
-    width: 2px;
-    background: var(--teal-light);
-  }
-
-  .timeline-dot {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    z-index: 1;
-  }
-
-  .timeline-content { flex: 1; padding-top: 4px; }
-  .timeline-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 4px; font-weight: 500; }
-  .timeline-value { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
-  .timeline-value strong { color: var(--teal-dark); }
-
-  .commitment-seal {
-    margin: 0 2rem 2rem;
-    background: var(--teal-pale);
-    border: 1px solid #de8a68;
-    border-radius: 16px;
-    padding: 1.5rem;
-    text-align: center;
-  }
-
-  .seal-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
-  .seal-text { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--teal-dark); margin-bottom: 0.5rem; }
-  .seal-sub { font-size: 0.83rem; color: var(--text-light); }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.m{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;font:500 14px var(--sans)}
+.m b{display:block;font:600 20px var(--serif)}.m.up b{color:#2c5a12}.m.dn b{color:#9a3a1a}
+.m small{color:var(--muted)}
+.walk{display:grid;grid-template-columns:1fr 1.6fr;gap:6px 12px;align-items:start}
+.walk .q{font:600 14px var(--sans);color:var(--teal-dark);padding-top:8px}.walk .q small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+.walk input{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+@media (max-width:680px){.pair,.walk{grid-template-columns:1fr}}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.pg4 button{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:#fff;padding:10px;font:600 15px var(--serif);color:var(--ink);cursor:pointer;text-align:left}
+.pg4 button small{display:block;font:400 12.5px var(--sans);color:var(--muted);margin-top:3px}
+.pg4 button[aria-pressed=true]{background:var(--c);color:#fff}.pg4 button[aria-pressed=true] small{color:#fff;opacity:.9}
+@media (max-width:680px){.pg4{grid-template-columns:1fr 1fr}}
+.pcard{border-left:4px solid var(--c);padding:4px 0 4px 14px}
+.pcard h3{margin:0 0 4px;color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:680px){.two{grid-template-columns:1fr}}
+.two div{background:#faf7f0;border-radius:6px;padding:10px 12px;font-size:14px}.two b{display:block;font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.two ul{margin:0;padding-left:18px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.yn{display:flex;gap:4px}.yn button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.yn button[aria-pressed=true]{background:#0e3b2c;color:#fff;border-color:#0e3b2c}
+@media (max-width:520px){.qrow{grid-template-columns:1fr}}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.ex button{border:1px dashed var(--line);background:#fff;border-radius:4px;padding:6px 10px;font:13px var(--sans);cursor:pointer}
+.mv{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;background:#fff}
+.mv .t{font-weight:600;margin-bottom:6px}
+.built{display:grid;grid-template-columns:150px 1fr;gap:0;border-top:1px solid var(--line)}
+.built dt,.built dd{margin:0;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.built dt{font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.built dd.miss{color:var(--muted);font-style:italic}
+@media (max-width:560px){.built{grid-template-columns:1fr}.built dt{border-bottom:0;padding-bottom:0}}
+.wc{font-size:12.5px;color:var(--muted);margin-top:2px}
+input[type=date]{border:1px solid var(--line);border-radius:4px;padding:7px 8px;font:14px var(--sans);background:#fff}
+.tick li{margin:3px 0}.tick li.ok{color:#2c6a3f}.tick li.no{color:#9a3a1a}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <span class="course-tag">Cities Are Alive · Section 05</span>
-    <div class="section-badge">🗺️ Personal Tool</div>
-    <h1>Design Your<br><em>City Intelligence Pathway</em></h1>
-    <p>A personal roadmap for where you are now, what shift you commit to, what your first intelligent move is — and how you carry this practice forward.</p>
-  </div>
-</header>
-
-<main>
-  <nav class="pathway-steps" role="tablist">
-    <button class="pathway-step-btn active" onclick="goStep(0)"><span class="snum">1</span>Where you are</button>
-    <button class="pathway-step-btn" onclick="goStep(1)"><span class="snum">2</span>Your shift</button>
-    <button class="pathway-step-btn" onclick="goStep(2)"><span class="snum">3</span>First move</button>
-    <button class="pathway-step-btn" onclick="goStep(3)"><span class="snum">4</span>Sustaining it</button>
-    <button class="pathway-step-btn" onclick="goStep(4)"><span class="snum">5</span>Your pathway</button>
-  </nav>
-
-  <!-- STEP 1 -->
-  <div class="step-panel active" id="ps0">
-    <div class="step-card">
-      <div class="step-card-top">
-        <div class="step-orb">📍</div>
-        <div><h2>Where you are now</h2><p>Honest starting points produce honest pathways.</p></div>
-      </div>
-      <div class="step-card-body">
-        <div class="anchor-card">
-          <h4>The starting question</h4>
-          <p>Before you can chart a meaningful direction, you need to know your actual position — not the one you want to be in, or think you should be in. This step asks for honesty, not aspiration.</p>
-        </div>
-
-        <p class="field-label">Describe your current role and context in 2–3 sentences</p>
-        <textarea class="pathway-field" id="f_context" placeholder="What do you do, in what context, and what kind of urban challenges are you facing or working on?"></textarea>
-
-        <p class="field-label">Which City Intelligence posture do you rely on most — and which do you underuse?</p>
-        <textarea class="pathway-field" id="f_postures" placeholder="Optimiser, Translator, Steward, or Systems Listener — where do you spend most of your energy, and what is the cost of what you're neglecting?"></textarea>
-
-        <p class="field-label">What is the most significant gap between how you currently work and how the City Intelligence approach would have you work?</p>
-        <textarea class="pathway-field" id="f_gap" placeholder="Be specific. Not 'I need to think more systemically' but 'I respond to symptoms because my institution rewards quick fixes, which means I'm reinforcing the feedback loops I should be interrupting.'"></textarea>
-
-        <div class="nav-row"><button class="btn-next" onclick="goStep(1)">Next: Define your shift →</button></div>
-      </div>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 5 · Final Exercise</div>
+  <h1>Your First Intelligent Intervention<span class="pq">From a design to a commitment</span></h1>
+  <p class="lede">Everything you saved in the earlier tools is gathered below. Add four things: one sentence, a first step inside thirty days, two signals, and one ally. You leave with a brief you can share. Allow 15 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
     </div>
   </div>
+  <div class="bridge">From the video: a design lives in a document. A commitment has a name on it, a date, and someone who will ask how it went.</div>
 
-  <!-- STEP 2 -->
-  <div class="step-panel" id="ps1">
-    <div class="step-card">
-      <div class="step-card-top">
-        <div class="step-orb">🔄</div>
-        <div><h2>The shift you commit to</h2><p>One real change is worth more than ten aspirations.</p></div>
-      </div>
-      <div class="step-card-body">
-        <div class="anchor-card">
-          <h4>Why one shift?</h4>
-          <p>The City Intelligence approach changes how you see — but sustained practice changes how you act. Committing to one concrete, specific shift is more powerful than a list of intentions. Name the shift clearly enough that you would know, three months from now, whether you made it.</p>
-        </div>
+  <section class="card">
+    <h2>1 · What you have built</h2>
+    <p class="small muted" id="cnt" style="margin:0 0 8px"></p>
+    <dl class="built" id="built"></dl>
+    <div id="fill"></div>
+  </section>
 
-        <p class="field-label">What is the one mindset or practice shift you are committing to?</p>
-        <textarea class="pathway-field" id="f_shift" placeholder="e.g. 'From jumping to solutions to pausing to map the feedback loop first' or 'From analysing problems in my silo to actively seeking the interdependencies across departments'"></textarea>
+  <section class="card">
+    <h2>2 · Make it a commitment</h2>
+    <label class="f" for="sent">One sentence a colleague could repeat without notes</label>
+    <textarea id="sent" placeholder="We will map which streets flood first and share the map with drainage, planning and housing, so that the next paving rule goes where it matters."></textarea>
+    <div class="wc" id="wc"></div>
+    <label class="f" for="step">A first step inside thirty days: smaller than your first move, and started</label>
+    <textarea id="step" placeholder="Ask the drainage team for last year’s flooding calls, by street."></textarea>
+    <label class="f" for="stepd">By</label>
+    <input type="date" id="stepd">
+    <label class="f" for="sw">The signal that it is working</label>
+    <textarea id="sw" placeholder="Planning asks for the map before the next permit round."></textarea>
+    <label class="f" for="ss">The signal that tells you to stop, or change course</label>
+    <textarea id="ss" placeholder="After three months, nobody outside my team has opened the map."></textarea>
+    <label class="f" for="ally">Your ally: who you will tell, and their role</label>
+    <input type="text" class="sel" id="ally" style="width:100%" placeholder="Anna, head of drainage">
+    <label class="f" for="rev">The date you will report back to them</label>
+    <input type="date" id="rev">
+    <div class="auto" id="chk"></div>
+  </section>
 
-        <p class="field-label">What will be different in how you work, 90 days from now, if you make this shift?</p>
-        <textarea class="pathway-field" id="f_diff90" placeholder="Be concrete: what meetings will look different, what questions will you ask that you don't ask now, what will you notice that you currently walk past?"></textarea>
+  <section class="card">
+    <h2>My First Intelligent Intervention</h2>
+    <p class="small muted">Copy it into an email to your ally, or save it as a PDF.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear this page</button></div>
+  </section>
 
-        <p class="field-label">What will make this shift hard — and what is your plan for those moments?</p>
-        <textarea class="pathway-field" id="f_hardpart" placeholder="Name the institutional, cultural, or personal resistance you'll face — and how you'll hold your ground."></textarea>
-
-        <div class="nav-row">
-          <button class="btn-back" onclick="goStep(0)">← Back</button>
-          <button class="btn-next" onclick="goStep(2)">Next: Your first move →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 3 -->
-  <div class="step-panel" id="ps2">
-    <div class="step-card">
-      <div class="step-card-top">
-        <div class="step-orb">⚡</div>
-        <div><h2>Your first intelligent move</h2><p>The smallest action that shifts the system — yours and your city's.</p></div>
-      </div>
-      <div class="step-card-body">
-        <div class="anchor-card">
-          <h4>The First Intelligent Move principle</h4>
-          <p>Your First Move is not the biggest thing you could do. It is the most precisely placed thing you can do this week that begins to shift a pattern — in your own practice, in your team, or in your city context. Small and precisely placed beats large and scattered.</p>
-        </div>
-
-        <p class="field-label">What is your First Intelligent Move — the specific action you will take in the next 7 days?</p>
-        <textarea class="pathway-field" id="f_firstmove" placeholder="Name the action, who it involves, what pattern it targets, and what 'different' will look like when you do it."></textarea>
-
-        <p class="field-label">What CII pillar does this move address?</p>
-        <div class="commit-choices" id="pillarChoices">
-          <button class="commit-btn" onclick="pick(this)">🌱 Foundational</button>
-          <button class="commit-btn" onclick="pick(this)">💡 Innovator</button>
-          <button class="commit-btn" onclick="pick(this)">🔗 Integrator</button>
-          <button class="commit-btn" onclick="pick(this)">♻️ Regenerative</button>
-          <button class="commit-btn" onclick="pick(this)">🌐 Connected</button>
-          <button class="commit-btn" onclick="pick(this)">❤️ Healthy Society</button>
-          <button class="commit-btn" onclick="pick(this)">My own practice</button>
-        </div>
-
-        <p class="field-label">How will you know this move has worked?</p>
-        <textarea class="pathway-field" id="f_success" placeholder="Not a grand outcome metric — a small, observable signal that tells you something has shifted."></textarea>
-
-        <div class="nav-row">
-          <button class="btn-back" onclick="goStep(1)">← Back</button>
-          <button class="btn-next" onclick="goStep(3)">Next: Sustaining the practice →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 4 -->
-  <div class="step-panel" id="ps3">
-    <div class="step-card">
-      <div class="step-card-top">
-        <div class="step-orb">🌿</div>
-        <div><h2>Sustaining the practice</h2><p>Intelligence is not a destination — it is a continuous practice of stewardship.</p></div>
-      </div>
-      <div class="step-card-body">
-        <div class="anchor-card">
-          <h4>Practice, not project</h4>
-          <p>The City Intelligence approach is not a tool you use and put down. It is a way of seeing that needs to be exercised regularly to stay sharp. This step asks you to design the conditions that will keep your practice alive — through structure, accountability, and intention.</p>
-        </div>
-
-        <p class="field-label">Who will you practice with? (A colleague, a peer cohort, a mentor)</p>
-        <textarea class="pathway-field" id="f_with" placeholder="Name a person or group who will hold you accountable, challenge your thinking, or practice alongside you. Learning in community is different from learning alone."></textarea>
-
-        <p class="field-label">What regular practice will you embed? (A weekly habit, a monthly ritual, a quarterly review)</p>
-        <textarea class="pathway-field" id="f_practice" placeholder="e.g. 'I will spend 15 minutes every Monday identifying one weak signal from the previous week.' Or: 'I will hold a quarterly systems audit on the project I'm leading.'"></textarea>
-
-        <p class="field-label">What is your commitment to the cities and communities you work with?</p>
-        <textarea class="pathway-field" id="f_commit" placeholder="Not a professional objective — a human one. What do the people in your city deserve from the way you show up to this work?"></textarea>
-
-        <div class="nav-row">
-          <button class="btn-back" onclick="goStep(2)">← Back</button>
-          <button class="btn-next" onclick="buildPathway()">Generate my City Intelligence Pathway →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 5: FINAL PATHWAY -->
-  <div class="step-panel" id="ps4">
-    <div class="pathway-card">
-      <div class="pathway-card-header">
-        <h2>Your City Intelligence Pathway</h2>
-        <p>A personal declaration of how you will carry this work forward.</p>
-      </div>
-      <div class="pathway-timeline" id="pathwayTimeline"></div>
-      <div class="commitment-seal">
-        <span class="seal-icon">🌱</span>
-        <div class="seal-text">"Cities will be shaped by those willing to hold complexity with care and curiosity."</div>
-        <div class="seal-sub">You have completed Cities Are Alive. This pathway is your next chapter.</div>
-      </div>
-    </div>
-  </div>
-
-</main>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. Clearing this page leaves your answers in the earlier tools as they are.</p>
+</div>
 
 <script>
-  let selectedPillar = '';
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const PIL=['Foundational','Innovator','Integrator','Regenerative','Connected','Healthy Society'];
+const KIND=['the numbers','the rules','who sees what','what it is for'];
+const POS=['Optimiser','Translator','Steward','Systems Listener'];
+const FUT=['money tighter','summers hotter','fewer residents'];
+const FL=['holds','needs changing','falls apart'];
+const UNDO=['easy to undo within a year','possible to undo, at a cost','very hard to undo'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s5_bm1',ROLEKEY='caa_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
+const s1=g('caa_s1_bm1'),s2=g('caa_s2_bm1'),s3a=g('caa_s3_bm1'),s3b=g('caa_s3_bm2'),s4a=g('caa_s4_bm1'),s4b=g('caa_s4_bm2');
+const tr=x=>(x||'').toString().trim();
+const iso=d=>d.toISOString().slice(0,10);
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const blank=()=>({prob:'',m1:'',sent:'',step:'',stepd:plus(30),sw:'',ss:'',ally:'',rev:plus(90)});
+let S=blank();Object.assign(S,g(KEY));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>{if(!v)return '…';const d=new Date(v+'T12:00:00');return isNaN(d)?'…':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+function gather(){
+  const moves=(s4a.moves&&s4a.moves.some(tr)?s4a.moves:[s3b.m1,s3b.m2,s3b.m3]).map(tr);
+  const pil=s3b.pil>=0?s3b.pil:(s3a.where>=0?s3a.where:-1);
+  const links=(s3b.links&&s3b.links.some(tr)?s3b.links:(s2.links||[]).map(l=>l.t)).map(tr).filter(Boolean);
+  const pk=s3b.pick>=0?tr((s3b.links||[])[s3b.pick]):'';
+  const fut=(s4b.f||[]).slice(0,3).map((v,i)=>v>=0?`${FUT[i]}: ${FL[v]}`:null).filter(Boolean);
+  if(tr(s4b.own)&&s4b.f&&s4b.f[3]>=0)fut.push(`${tr(s4b.own).toLowerCase()}: ${FL[s4b.f[3]]}`);
+  return {
+    prob:tr(s2.prob)||tr(s1.prob)||tr(S.prob),
+    loop:links.length?links.join(' → ')+' → back to the start':'',
+    pil:pil>=0?PIL[pil]:'',
+    push:pk?`${pk}${s3b.kind&&s3b.kind[s3b.pick]>=0?' · through '+KIND[s3b.kind[s3b.pick]]:''}`:'',
+    moves:moves.filter(Boolean).length?moves.map((m,i)=>`${i+1}. ${m||'…'}${s4a.pm&&s4a.pm[i]>=0?' (led by the '+POS[s4a.pm[i]]+')':''}`).join('<br>'):'',
+    m1:moves[0]||tr(S.m1),
+    fut:fut.length?fut.join(' · ')+(s4b.undo>=0?' · how easy to undo: '+UNDO[s4b.undo]:''):'',
+    lock:tr(s4b.lock),
+    sig:tr(s3b.sig)||tr(s2.signal),
+    cost:tr(s3b.cost)};
+}
+function built(){
+  const G=gather();
+  const rows=[['The problem',G.prob,'Two Lenses or Loop Tracer'],['The loop',G.loop,'Loop Tracer'],['The pillar',G.pil,'The Six Pillars'],['Where I push',G.push,'Leverage Finder'],['Three moves',G.moves,'Leverage Finder'],['Three futures',G.fut,'Posture Profile'],['What it locks in',G.lock,'Posture Profile'],['Who carries the costs',G.cost,'Leverage Finder']];
+  const have=rows.filter(r=>r[1]).length;
+  $('#cnt').textContent=have===rows.length?'All eight pieces found in this browser.':`${have} of ${rows.length} pieces found in this browser. Missing ones are marked; you can go back to that tool, or carry on.`;
+  $('#built').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd${r[1]?'':' class="miss"'}>${r[1]?(r[0]==='Three moves'?r[1]:esc(r[1])):'Not saved yet · from '+r[2]}</dd>`).join('');
+  const need=[];
+  if(!G.prob)need.push(['prob','The problem you are working on','The same streets flood every summer.']);
+  if(!gather().m1||(!s4a.moves&&!s3b.m1))need.push(['m1','Your first move','Map which streets flood first, and share the map.']);
+  $('#fill').innerHTML=need.length?need.map(n=>`<label class="f" for="f_${n[0]}">${n[1]}</label><textarea id="f_${n[0]}" placeholder="${n[2]}">${esc(S[n[0]])}</textarea>`).join(''):'';
+  need.forEach(n=>$('#f_'+n[0]).oninput=e=>{S[n[0]]=e.target.value;save();note()});
+}
+function check(){
+  const w=tr(S.sent)?tr(S.sent).split(/\s+/).length:0;
+  $('#wc').textContent=w?`${w} words${w>35?' · long for one sentence: what could go?':''}`:'';
+  const days=S.stepd?Math.round((new Date(S.stepd+'T12:00:00')-new Date())/864e5):null;
+  const T=[
+   [w>0&&w<=35,'One sentence of 35 words or fewer'],
+   [tr(S.step).length>5&&days!==null&&days<=31&&days>=0,days!==null&&days>31?'A first step inside thirty days (your date is later)':'A first step, with a date inside thirty days'],
+   [tr(S.sw).length>5,'A signal that it is working'],
+   [tr(S.ss).length>5&&tr(S.ss)!==tr(S.sw),'A different signal that tells you to stop'],
+   [tr(S.ally).length>1&&!!S.rev,'An ally, and a date to report back']];
+  const ok=T.filter(t=>t[0]).length;
+  $('#chk').innerHTML=`<b>${ok===5?'A commitment.':ok+' of 5 in place'}</b><ul class="tick" style="margin:6px 0 0;padding-left:18px">${T.map(t=>`<li class="${t[0]?'ok':'no'}">${t[0]?'✓':'○'} ${t[1]}</li>`).join('')}</ul>${ok===5?`<p style="margin:8px 0 0"><strong>${ROLES[role]}:</strong> ${role==='inside'?'Book the first step in your diary now, and send this brief to your ally today.':'Send this brief to your city partner, and put the report-back date in both your diaries.'}</p>`:''}`;
+}
+function note(){
+  const G=gather();
+  $('#note').textContent=`My First Intelligent Intervention · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 
-  function goStep(n) {
-    document.querySelectorAll('.step-panel').forEach((p, i) => p.classList.toggle('active', i === n));
-    document.querySelectorAll('.pathway-step-btn').forEach((b, i) => {
-      b.classList.toggle('active', i === n);
-      b.classList.toggle('done', i < n);
-    });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+In one sentence: ${tr(S.sent)||'…'}
 
-  function pick(btn) {
-    btn.closest('.commit-choices').querySelectorAll('.commit-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    selectedPillar = btn.textContent;
-  }
+The problem: ${G.prob||tr(S.prob)||'…'}
+The loop behind it: ${G.loop||'…'}
+The pillar: ${G.pil||'…'}
+Where I push: ${G.push||'…'}
+The sequence:
+${G.moves?G.moves.replace(/<br>/g,'\n'):'1. '+(tr(S.m1)||'…')}
+Tested against three futures: ${G.fut||'…'}
+What it locks in: ${G.lock||'…'}
+Who carries the costs: ${G.cost||'…'}
 
-  function val(id) {
-    const v = (document.getElementById(id) || {}).value || '';
-    return v.trim() || '—';
-  }
-
-  function buildPathway() {
-    const nodes = [
-      { dot: '📍', bg: '#efe8da', label: 'Where you are', value: val('f_context'), extra: val('f_gap') },
-      { dot: '🔄', bg: '#EEEDFE', label: 'The shift you commit to', value: val('f_shift'), extra: 'In 90 days: ' + val('f_diff90') },
-      { dot: '⚡', bg: '#FAEEDA', label: 'Your first intelligent move', value: val('f_firstmove'), extra: 'CII pillar: <strong>' + (selectedPillar || '—') + '</strong>. Success signal: ' + val('f_success') },
-      { dot: '🤝', bg: '#E6F1FB', label: 'Who you practice with', value: val('f_with') },
-      { dot: '🌱', bg: '#EAF3DE', label: 'Your regular practice', value: val('f_practice') },
-      { dot: '❤️', bg: '#FBEAF0', label: 'Your commitment', value: val('f_commit') }
-    ];
-
-    const html = nodes.map(n => `
-      <div class="timeline-node">
-        <div class="timeline-dot" style="background:${n.bg}">${n.dot}</div>
-        <div class="timeline-content">
-          <div class="timeline-label">${n.label}</div>
-          <div class="timeline-value">${n.value}${n.extra ? '<br><br>' + n.extra : ''}</div>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('pathwayTimeline').innerHTML = html;
-    goStep(4);
-  }
+First step: ${tr(S.step)||'…'} · by ${fmt(S.stepd)}
+It is working if: ${tr(S.sw)||'…'}
+I stop or change course if: ${tr(S.ss)||'…'}
+I have told: ${tr(S.ally)||'…'} · I report back by ${fmt(S.rev)}`;
+}
+['sent','step','sw','ss','ally'].forEach(k=>$('#'+k).oninput=e=>{S[k]=e.target.value;save();check();note()});
+['stepd','rev'].forEach(k=>$('#'+k).onchange=e=>{S[k]=e.target.value;save();check();note()});
+function draw(){['sent','step','sw','ss','ally','stepd','rev'].forEach(k=>$('#'+k).value=S[k]||'');built();check();note()}
+$('#reset').onclick=()=>{if(confirm('Clear this page? Your answers in the earlier tools stay.')){S=blank();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));check()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
