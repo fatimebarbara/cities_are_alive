@@ -1,557 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluate Your City Intelligence Approach</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 · Posture Profile · Cities Are Alive</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --purple: #534AB7; --purple-dark: #3C3489; --purple-deep: #26215C;
-    --purple-pale: #EEEDFE; --purple-light: #CECBF6;
-    --teal: #b04522; --teal-dark: #15503c; --teal-light: #efe8da;
-    --amber: #EF9F27; --amber-pale: #FAEEDA; --amber-dark: #BA7517;
-    --coral: #D85A30; --coral-pale: #FAECE7;
-    --blue: #185FA5; --blue-pale: #E6F1FB;
-    --text-dark: #0e3b2c; --text-mid: #2e4a3f; --text-light: #6b7770;
-    --bg: #fdfbf7; --white: #fff; --border: rgba(5,30,22,0.08);
-  }
-  body { font-family: 'Work Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.7; }
 
-  header {
-    background: var(--purple-deep);
-    padding: 3rem 2rem 2.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before { content: ''; position: absolute; top: -80px; right: -80px; width: 250px; height: 250px; border-radius: 50%; background: rgba(83,74,183,0.25); }
-  header::after { content: ''; position: absolute; bottom: -40px; left: 5%; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.03); }
-  .header-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
-  .course-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-bottom: 1rem; }
-  .section-badge { display: inline-flex; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 1.5rem; }
-  header h1 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem,4vw,2.6rem); color: #fff; line-height: 1.2; margin-bottom: 0.75rem; }
-  header h1 em { font-style: italic; color: var(--purple-light); }
-  header p { color: rgba(255,255,255,0.65); font-size: 0.95rem; font-weight: 300; max-width: 500px; }
-
-  main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-
-  .intro-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.75rem 2rem;
-    margin-bottom: 2.5rem;
-    border-left: 4px solid var(--purple);
-  }
-  .intro-card p { font-size: 0.9rem; color: var(--text-mid); }
-  .intro-card strong { color: var(--purple-dark); }
-
-  .assessment-phase { margin-bottom: 2.5rem; }
-  .phase-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 1.25rem;
-  }
-  .phase-num {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--purple);
-    color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Fraunces', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .phase-label { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--text-dark); }
-  .phase-sub { font-size: 0.83rem; color: var(--text-light); display: block; margin-top: -2px; }
-
-  .question-block {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 12px;
-    overflow: hidden;
-  }
-
-  .question-text {
-    padding: 1.1rem 1.25rem;
-    font-size: 0.9rem;
-    color: var(--text-dark);
-    font-weight: 400;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .rating-row {
-    display: flex;
-    padding: 10px 1.25rem;
-    gap: 0;
-    align-items: center;
-  }
-
-  .rating-label-low { font-size: 11px; color: var(--text-light); margin-right: 10px; }
-  .rating-label-high { font-size: 11px; color: var(--text-light); margin-left: 10px; }
-
-  .rating-btn {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border);
-    background: none;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 13px;
-    color: var(--text-light);
-    cursor: pointer;
-    transition: all 0.15s;
-    margin: 0 2px;
-  }
-  .rating-btn:hover { border-color: var(--purple); color: var(--purple); }
-  .rating-btn.selected { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 500; }
-
-  .section-divider { height: 1px; background: var(--border); margin: 2rem 0; }
-
-  .results-panel {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    display: none;
-    animation: fadeUp 0.4s ease;
-  }
-  .results-panel.show { display: block; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  .results-header {
-    background: var(--purple-deep);
-    padding: 1.75rem 2rem;
-    color: #fff;
-  }
-  .results-header h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-bottom: 4px; }
-  .results-header p { font-size: 0.85rem; opacity: 0.7; }
-
-  .results-body { padding: 2rem; }
-
-  .posture-result {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-
-  .pr-icon { font-size: 22px; width: 32px; text-align: center; }
-  .pr-name { font-size: 0.88rem; font-weight: 500; color: var(--text-dark); width: 140px; flex-shrink: 0; }
-
-  .pr-bar-track {
-    flex: 1;
-    height: 12px;
-    background: var(--bg);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .pr-bar-fill {
-    height: 100%;
-    border-radius: 10px;
-    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pr-score { font-size: 13px; font-weight: 500; color: var(--text-mid); min-width: 32px; text-align: right; }
-
-  .profile-insight {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border-radius: 14px;
-    font-size: 0.88rem;
-    line-height: 1.7;
-    border: 1px solid var(--border);
-  }
-
-  .profile-insight h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; margin-bottom: 0.75rem; }
-
-  .growth-strip {
-    margin-top: 1.5rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--purple-pale);
-    border-radius: 12px;
-  }
-
-  .growth-strip h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple-dark); margin-bottom: 0.75rem; font-weight: 500; }
-
-  .growth-strip p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; }
-
-  .btn-assess {
-    width: 100%;
-    padding: 14px;
-    background: var(--purple-dark);
-    border: none;
-    border-radius: 12px;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.2s;
-    margin-top: 1rem;
-  }
-  .btn-assess:hover { background: var(--purple); }
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.m{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;font:500 14px var(--sans)}
+.m b{display:block;font:600 20px var(--serif)}.m.up b{color:#2c5a12}.m.dn b{color:#9a3a1a}
+.m small{color:var(--muted)}
+.walk{display:grid;grid-template-columns:1fr 1.6fr;gap:6px 12px;align-items:start}
+.walk .q{font:600 14px var(--sans);color:var(--teal-dark);padding-top:8px}.walk .q small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+.walk input{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+@media (max-width:680px){.pair,.walk{grid-template-columns:1fr}}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.pg4 button{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:#fff;padding:10px;font:600 15px var(--serif);color:var(--ink);cursor:pointer;text-align:left}
+.pg4 button small{display:block;font:400 12.5px var(--sans);color:var(--muted);margin-top:3px}
+.pg4 button[aria-pressed=true]{background:var(--c);color:#fff}.pg4 button[aria-pressed=true] small{color:#fff;opacity:.9}
+@media (max-width:680px){.pg4{grid-template-columns:1fr 1fr}}
+.pcard{border-left:4px solid var(--c);padding:4px 0 4px 14px}
+.pcard h3{margin:0 0 4px;color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:680px){.two{grid-template-columns:1fr}}
+.two div{background:#faf7f0;border-radius:6px;padding:10px 12px;font-size:14px}.two b{display:block;font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.two ul{margin:0;padding-left:18px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.yn{display:flex;gap:4px}.yn button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.yn button[aria-pressed=true]{background:#0e3b2c;color:#fff;border-color:#0e3b2c}
+@media (max-width:520px){.qrow{grid-template-columns:1fr}}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.ex button{border:1px dashed var(--line);background:#fff;border-radius:4px;padding:6px 10px;font:13px var(--sans);cursor:pointer}
+.mv{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;background:#fff}
+.mv .t{font-weight:600;margin-bottom:6px}
+.st{border-bottom:1px solid var(--line);padding:9px 0}
+.st p{margin:0 0 6px;font-size:14.5px}
+.sc{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sc button{width:36px;height:32px;border:1px solid var(--line);background:#fff;border-radius:4px;font:500 13px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:#0e3b2c;color:#fff;border-color:#0e3b2c}
+.sc span{font-size:12px;color:var(--muted)}
+.bars div{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bars i{display:block;height:14px;border-radius:3px;background:var(--c)}
+.bars em{font-style:normal;text-align:right;color:var(--muted)}
+.ft{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+@media (max-width:520px){.ft{grid-template-columns:1fr}.bars div{grid-template-columns:100px 1fr 34px}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <span class="course-tag">Cities Are Alive · Section 04</span>
-    <div class="section-badge">🔍 Self-Assessment</div>
-    <h1>Evaluate Your<br><em>City Intelligence Approach</em></h1>
-    <p>A reflection-first instrument to discover your dominant postures, your underdeveloped ones, and where your growth edge lies.</p>
-  </div>
-</header>
-
-<main>
-  <div class="intro-card">
-    <p>This is not a test. There are no right answers. Rate each statement <strong>honestly</strong> — 1 means "this is not how I currently work" and 5 means "this describes me closely". The goal is self-knowledge, not a perfect score. The most valuable result is discovering which postures you <strong>underuse</strong>.</p>
-  </div>
-
-  <!-- OPTIMISER QUESTIONS -->
-  <div class="assessment-phase">
-    <div class="phase-header">
-      <div class="phase-num">⚙️</div>
-      <div>
-        <span class="phase-label">Optimiser</span>
-        <span class="phase-sub">How strongly do I operate in evidence-driven, efficiency-focused mode?</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="opt">
-      <div class="question-text">When facing an urban challenge, I instinctively reach for data and evidence before forming an opinion.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="opt">
-      <div class="question-text">I find it natural to set measurable targets and track whether interventions are working.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="opt">
-      <div class="question-text">I can identify inefficiencies in processes and propose evidence-based improvements without being asked.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 4 · Self-Assessment</div>
+  <h1>Posture Profile<span class="pq">How you work, and whether your first move keeps the future open</span></h1>
+  <p class="lede">Twelve statements show which postures you lean on and which you leave to others. Then test the first move of your intervention design against three futures, and ask how easy it would be to undo. There are no right answers in part one. Allow 10 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
     </div>
   </div>
+  <div class="bridge">From the videos: every posture has a blind spot, and a move that works in only one future is a gamble.</div>
 
-  <div class="section-divider"></div>
+  <section class="card">
+    <h2>1 · How you work</h2>
+    <p class="small muted" style="margin:0 0 4px">1 means this is rarely how you work. 5 means it describes you closely.</p>
+    <div id="sts"></div>
+    <div id="prof"></div>
+  </section>
 
-  <!-- TRANSLATOR QUESTIONS -->
-  <div class="assessment-phase">
-    <div class="phase-header">
-      <div class="phase-num">🌉</div>
-      <div>
-        <span class="phase-label">Translator</span>
-        <span class="phase-sub">How naturally do I bridge difference, connect silos, and surface what data misses?</span>
-      </div>
-    </div>
+  <section class="card">
+    <h2>2 · Three futures for your first move</h2>
+    <label class="f" for="m1">Your first move</label>
+    <textarea id="m1" placeholder="Map which streets flood first, and share the map with drainage, planning and housing."></textarea>
+    <p class="small muted" id="src" style="margin:4px 0 8px"></p>
+    <div id="fts"></div>
+    <label class="f" for="own">A fourth future, specific to your city (optional)</label>
+    <input type="text" class="sel" id="own" style="width:100%" placeholder="The main employer leaves">
+    <label class="f" for="undo">How easy would it be to undo?</label>
+    <select class="sel" id="undo"></select>
+    <label class="f" for="lock">What would it lock in for ten years or more?</label>
+    <textarea id="lock" placeholder="Nothing much: a map can be redrawn. The habit of sharing it may stick, which is the point."></textarea>
+    <label class="f" for="open">Which option does it keep open?</label>
+    <textarea id="open" placeholder="We can still choose between green drainage and bigger pipes once we see where water goes."></textarea>
+    <div class="auto" id="chk"></div>
+  </section>
 
-    <div class="question-block" data-posture="trans">
-      <div class="question-text">When I enter a stakeholder conversation, I notice who is absent and what perspective is missing.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
+  <section class="card">
+    <h2>My posture profile</h2>
+    <p class="small muted">Keep it. The final section turns your design into your First Intelligent Intervention.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
 
-    <div class="question-block" data-posture="trans">
-      <div class="question-text">I can reframe technical findings in language that resonates with communities who don't use technical language.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="trans">
-      <div class="question-text">I actively work to connect people across institutional silos who have information that, together, would produce better decisions.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- STEWARD QUESTIONS -->
-  <div class="assessment-phase">
-    <div class="phase-header">
-      <div class="phase-num">🌿</div>
-      <div>
-        <span class="phase-label">Steward</span>
-        <span class="phase-sub">How consistently do I hold long-term thinking in short-term environments?</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="stew">
-      <div class="question-text">When a fast decision is being pushed through, I pause to ask what it forecloses for future generations.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="stew">
-      <div class="question-text">I make the case for protecting community dignity and belonging as measurable strategic assets, not just values.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="stew">
-      <div class="question-text">I regularly think about path dependency — how today's choices open or close tomorrow's options.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- SYSTEMS LISTENER QUESTIONS -->
-  <div class="assessment-phase">
-    <div class="phase-header">
-      <div class="phase-num">👂</div>
-      <div>
-        <span class="phase-label">Systems Listener</span>
-        <span class="phase-sub">How attuned am I to weak signals, patterns, and what data doesn't capture?</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="list">
-      <div class="question-text">I regularly notice weak signals — subtle shifts in behaviour, tone, or social patterns — before they become visible crises.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="list">
-      <div class="question-text">When I observe a behaviour, I instinctively ask what feedback loop or systemic dynamic is producing it.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-
-    <div class="question-block" data-posture="list">
-      <div class="question-text">I take qualitative and experiential data seriously — community mood, felt insecurity, collective emotion — as important system signals.</div>
-      <div class="rating-row">
-        <span class="rating-label-low">Rarely</span>
-        <button class="rating-btn" onclick="rate(this,1)">1</button>
-        <button class="rating-btn" onclick="rate(this,2)">2</button>
-        <button class="rating-btn" onclick="rate(this,3)">3</button>
-        <button class="rating-btn" onclick="rate(this,4)">4</button>
-        <button class="rating-btn" onclick="rate(this,5)">5</button>
-        <span class="rating-label-high">Always</span>
-      </div>
-    </div>
-  </div>
-
-  <button class="btn-assess" onclick="calcResults()">View my City Intelligence profile →</button>
-
-  <div class="results-panel" id="resultsPanel">
-    <div class="results-header">
-      <h2>Your City Intelligence Profile</h2>
-      <p>Based on your self-assessment — remember, this is a starting point for honest reflection, not a verdict.</p>
-    </div>
-    <div class="results-body">
-      <div class="posture-result">
-        <span class="pr-icon">⚙️</span>
-        <span class="pr-name">Optimiser</span>
-        <div class="pr-bar-track"><div class="pr-bar-fill" id="bar-opt" style="background:var(--blue); width:0%"></div></div>
-        <span class="pr-score" id="score-opt">—</span>
-      </div>
-      <div class="posture-result">
-        <span class="pr-icon">🌉</span>
-        <span class="pr-name">Translator</span>
-        <div class="pr-bar-track"><div class="pr-bar-fill" id="bar-trans" style="background:var(--teal); width:0%"></div></div>
-        <span class="pr-score" id="score-trans">—</span>
-      </div>
-      <div class="posture-result">
-        <span class="pr-icon">🌿</span>
-        <span class="pr-name">Steward</span>
-        <div class="pr-bar-track"><div class="pr-bar-fill" id="bar-stew" style="background:var(--amber); width:0%"></div></div>
-        <span class="pr-score" id="score-stew">—</span>
-      </div>
-      <div class="posture-result">
-        <span class="pr-icon">👂</span>
-        <span class="pr-name">Systems Listener</span>
-        <div class="pr-bar-track"><div class="pr-bar-fill" id="bar-list" style="background:var(--coral); width:0%"></div></div>
-        <span class="pr-score" id="score-list">—</span>
-      </div>
-
-      <div class="profile-insight" id="profileInsight">
-        <h3 id="insightTitle"></h3>
-        <p id="insightBody"></p>
-      </div>
-
-      <div class="growth-strip">
-        <h4>Your growth edge</h4>
-        <p id="growthText"></p>
-      </div>
-    </div>
-  </div>
-
-</main>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere.</p>
+</div>
 
 <script>
-  const scores = { opt: [], trans: [], stew: [], list: [] };
-
-  function rate(btn, val) {
-    const block = btn.closest('.question-block');
-    block.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    const posture = block.dataset.posture;
-    const allBlocks = [...document.querySelectorAll('.question-block[data-posture="' + posture + '"]')];
-    const idx = allBlocks.indexOf(block);
-    scores[posture][idx] = val;
-  }
-
-  const growthMessages = {
-    opt: 'Consider building your evidence-gathering and measurement muscles. Ask: what would the data say about this? Start setting measurable indicators for decisions you make this month.',
-    trans: 'Practice bridging. In your next three meetings, explicitly ask: who is missing from this room? Seek out one conversation with someone whose experience contradicts your current assumptions.',
-    stew: 'Invest in long-term thinking. Before your next major decision, trace its effects 10 and 30 years forward. Ask: what am I creating that cannot be undone?',
-    list: 'Cultivate the practice of noticing. Before checking dashboards, spend 10 minutes walking through a neighbourhood or reading community conversations. What weak signals are visible that your data sources miss?'
-  };
-
-  const insightMessages = {
-    opt: { title: 'Strong Optimiser profile', body: 'You work best when the problem is bounded, the data is clear, and the goal is agreed. Your challenge is knowing when to stop optimising and start questioning the system that produced the problem in the first place.' },
-    trans: { title: 'Strong Translator profile', body: 'You are a natural bridge-builder — at home in ambiguity, skilled at making the invisible visible. Your challenge is knowing when translation alone isn\'t enough, and structural change is needed.' },
-    stew: { title: 'Strong Steward profile', body: 'You hold the long view with unusual consistency. Your challenge is building the coalitions that allow Steward thinking to survive political pressure — and knowing when to partner with Optimisers to make your vision tangible.' },
-    list: { title: 'Strong Systems Listener profile', body: 'You read the city\'s nervous system with unusual sensitivity. Your challenge is translating what you sense into evidence that others can act on — and knowing when to move from listening to intervening.' }
-  };
-
-  function calcResults() {
-    const avgs = {};
-    let allRated = true;
-
-    for (const p in scores) {
-      const blocks = document.querySelectorAll(`.question-block[data-posture="${p}"]`);
-      if (scores[p].filter(v => v !== undefined).length < blocks.length) {
-        allRated = false;
-      }
-      const filled = scores[p].filter(v => v !== undefined);
-      avgs[p] = filled.length ? filled.reduce((a, b) => a + b, 0) / filled.length : 0;
-    }
-
-    for (const p in avgs) {
-      const pct = (avgs[p] / 5) * 100;
-      document.getElementById('bar-' + p).style.width = pct + '%';
-      document.getElementById('score-' + p).textContent = avgs[p].toFixed(1) + '/5';
-    }
-
-    const dominant = Object.entries(avgs).reduce((a, b) => b[1] > a[1] ? b : a)[0];
-    const weakest = Object.entries(avgs).reduce((a, b) => b[1] < a[1] ? b : a)[0];
-
-    document.getElementById('insightTitle').textContent = insightMessages[dominant].title;
-    document.getElementById('insightBody').textContent = insightMessages[dominant].body;
-    document.getElementById('growthText').textContent = growthMessages[weakest];
-
-    const panel = document.getElementById('resultsPanel');
-    panel.classList.add('show');
-    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-  }
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const P=[{n:'Optimiser',c:'#185FA5'},{n:'Translator',c:'#BA7517'},{n:'Steward',c:'#3B6D11'},{n:'Systems Listener',c:'#534AB7'}];
+const ST=[
+ [0,'Before I form a view on a problem, I look for the figures.'],
+ [1,'In a meeting, I notice who is not in the room.'],
+ [2,'When a decision is rushed, I ask what it would be hard to undo.'],
+ [3,'I pay attention when a complaint keeps coming back, even if the figures look fine.'],
+ [0,'I set a measure of success before a project starts.'],
+ [1,'I can explain a technical finding to residents without losing what matters in it.'],
+ [2,'I think about who will live with a decision after the people who made it have moved on.'],
+ [3,'I treat how people feel about a place as evidence.'],
+ [0,'I find it satisfying to make a process faster or fairer.'],
+ [1,'I connect people from different departments or organisations who should be talking.'],
+ [2,'I am willing to argue for the long term when it costs me support in the short term.'],
+ [3,'I ask what pattern is producing a problem before I ask how to fix it.']];
+const EDGE=[
+ 'Build the evidence habit: before your next meeting, find one figure that would change your mind.',
+ 'Before your next decision, ask who else holds a piece of the picture, and invite them.',
+ 'For your next decision, ask how easy it would be to undo, and say the answer aloud.',
+ 'This week, ask one person on the front line what they are hearing that the figures do not show.'];
+const FUT=['Money is tighter than expected','Summers are hotter and longer','The city has fewer residents in ten years'];
+const FL=['Still makes sense','Needs changing','Falls apart'];
+const UNDO=['Easy to undo within a year','Possible to undo, at a cost','Very hard to undo'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s4_bm2',ROLEKEY='caa_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let D={},B={};try{D=JSON.parse(localStorage.getItem('caa_s3_bm2')||'{}')}catch(e){}try{B=JSON.parse(localStorage.getItem('caa_s4_bm1')||'{}')}catch(e){}
+const pre=((B.moves&&B.moves[0])||D.m1||'').trim();
+const blank=()=>({r:Array(12).fill(0),m1:pre,f:[-1,-1,-1,-1],own:'',undo:-1,lock:'',open:''});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function sts(){
+  $('#sts').innerHTML=ST.map((s,i)=>`<div class="st"><p>${s[1]}</p><div class="sc" role="group" aria-label="Rate: ${s[1]}"><span>Rarely</span>${[1,2,3,4,5].map(v=>`<button type="button" data-s="${i}" data-v="${v}" aria-pressed="${S.r[i]===v}">${v}</button>`).join('')}<span>Closely</span></div></div>`).join('');
+  $$('[data-s]').forEach(b=>b.onclick=()=>{S.r[+b.dataset.s]=+b.dataset.v;save();sts();note()});
+  prof();
+}
+function scores(){return P.map((p,k)=>{const v=ST.map((s,i)=>s[0]===k?S.r[i]:null).filter(x=>x!==null);return v.every(x=>x>0)?v.reduce((a,b)=>a+b,0):null})}
+function prof(){
+  const sc=scores(),done=sc.every(x=>x!==null);
+  const n=S.r.filter(x=>x>0).length;
+  if(!done){$('#prof').innerHTML=`<p class="small muted" style="margin:10px 0 0">${n} of 12 rated. Your profile appears when all twelve are rated.</p>`;return}
+  const mx=Math.max(...sc),mn=Math.min(...sc);
+  const top=sc.map((v,i)=>v===mx?i:-1).filter(i=>i>=0),low=sc.map((v,i)=>v===mn?i:-1).filter(i=>i>=0);
+  const flat=mx-mn<=2;
+  $('#prof').innerHTML=`<div class="panel"><h3>Your profile</h3><div class="bars">${P.map((p,i)=>`<div style="--c:${p.c}"><span>${p.n}</span><i style="width:${Math.round(sc[i]/15*100)}%"></i><em>${sc[i]}/15</em></div>`).join('')}</div>${flat?'<p>Your four postures are close together. You move between them easily, or you rated yourself kindly. Ask a colleague which one they see you use most.</p>':`<p><strong>You lean on:</strong> the ${top.map(i=>P[i].n).join(' and the ')}. <strong>You leave to others:</strong> the ${low.map(i=>P[i].n).join(' and the ')}.</p><p><strong>Your growth edge:</strong> ${EDGE[low[0]]}</p>`}<p style="margin:0"><strong>${ROLES[role]}:</strong> ${role==='inside'?'Find the colleague whose strongest posture is your weakest, and involve them early in your first move.':'Teams that call in outside help often lack one posture. Ask which one before you start, and check it against your own profile.'}</p></div>`;
+}
+function fut(){
+  $('#src').textContent=pre?'Filled in from your earlier tools. You can edit it here.':'';
+  const all=[...FUT,S.own.trim()?S.own.trim():null];
+  $('#fts').innerHTML=all.map((f,i)=>f?`<div class="ft"><span>${f}</span><div class="yn" role="group" aria-label="${f}">${FL.map((l,j)=>`<button type="button" data-f="${i}" data-a="${j}" aria-pressed="${S.f[i]===j}">${l}</button>`).join('')}</div></div>`:'').join('');
+  $$('[data-f]').forEach(b=>b.onclick=()=>{S.f[+b.dataset.f]=+b.dataset.a;save();fut();note()});
+  $('#undo').innerHTML='<option value="-1">Choose…</option>'+UNDO.map((u,i)=>`<option value="${i}"${S.undo===i?' selected':''}>${u}</option>`).join('');
+  chk();
+}
+function chk(){
+  const n=S.own.trim()?4:3,f=S.f.slice(0,n);
+  if(f.some(x=>x<0)||S.undo<0){$('#chk').innerHTML='<b>Rate the move in each future</b>, and say how easy it would be to undo.';return}
+  const ok=f.filter(x=>x===0).length,bad=f.filter(x=>x===2).length;
+  let t;
+  if(bad&&S.undo===2)t='<b>A gamble that is hard to undo.</b> It falls apart in at least one future and would be very hard to reverse. Is there a smaller first step that teaches you which future you are in?';
+  else if(bad)t='<b>It falls apart in at least one future.</b> Because it can be undone, it may still be a sensible first move. Name the signal that would tell you to stop.';
+  else if(ok===n&&S.undo===0)t='<b>A strong first move.</b> It holds in every future you tested and is easy to undo. Moves like this let a city learn before it commits.';
+  else if(S.undo===2)t='<b>It holds up, and it is hard to undo.</b> That can be right, and it deserves the Steward’s full attention. Write down what it locks in, and who will live with it.';
+  else t=`<b>It holds in ${ok} of ${n} futures.</b> Where it needs changing, note what would change. That note is part of your plan.`;
+  if(!S.lock.trim())t+=' <br>Fill in what it locks in, even if the answer is “very little”.';
+  $('#chk').innerHTML=t;
+}
+['m1','own','lock','open'].forEach(k=>$('#'+k).oninput=e=>{S[k]=e.target.value;save();if(k==='own')fut();else chk();note()});
+$('#undo').onchange=e=>{S.undo=+e.target.value;save();chk();note()};
+function note(){
+  const sc=scores(),done=sc.every(x=>x!==null);
+  let lean='…',low='…';
+  if(done){const mx=Math.max(...sc),mn=Math.min(...sc);lean=P.filter((p,i)=>sc[i]===mx).map(p=>p.n).join(', ');low=P.filter((p,i)=>sc[i]===mn).map(p=>p.n).join(', ')}
+  const all=[...FUT,S.own.trim()||null];
+  $('#note').textContent=`My posture profile · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+I lean on: ${lean}
+I leave to others: ${low}
+${done?P.map((p,i)=>`${p.n} ${sc[i]}/15`).join(' · '):''}
+My first move: ${S.m1.trim()||'…'}
+${all.map((f,i)=>f?`If ${f.charAt(0).toLowerCase()+f.slice(1)}: ${S.f[i]>=0?FL[S.f[i]].toLowerCase():'…'}`:'').filter(Boolean).join('\n')}
+How easy to undo: ${S.undo>=0?UNDO[S.undo].toLowerCase():'…'}
+What it locks in: ${S.lock.trim()||'…'}
+The option it keeps open: ${S.open.trim()||'…'}`;
+}
+function draw(){['m1','own','lock','open'].forEach(k=>$('#'+k).value=S[k]);sts();fut();note()}
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S=blank();save();draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));prof()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

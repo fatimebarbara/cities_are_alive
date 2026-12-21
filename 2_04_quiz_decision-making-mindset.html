@@ -1,391 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test Your Decision-Making: Applying the Mindset</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 · Choose the Posture · Cities Are Alive</title>
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --purple:#534AB7;--purple-dark:#3C3489;--purple-deep:#26215C;--purple-pale:#EEEDFE;--purple-light:#CECBF6;
-    --teal:#b04522;--teal-dark:#15503c;--teal-light:#efe8da;--teal-pale:#f8f5ee;
-    --amber:#EF9F27;--amber-pale:#FAEEDA;--amber-dark:#BA7517;
-    --coral:#D85A30;--coral-pale:#FAECE7;
-    --blue:#185FA5;--blue-pale:#E6F1FB;
-    --text-dark:#0e3b2c;--text-mid:#2e4a3f;--text-light:#6b7770;
-    --bg:#fdfbf7;--white:#fff;--border:rgba(5,30,22,0.08)
-  }
-  body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--text-dark);line-height:1.7;min-height:100vh}
-  header{background:var(--purple-deep);padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
-  header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(83,74,183,.2)}
-  .hi{max-width:660px;margin:0 auto;position:relative;z-index:1}
-  .ctag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);display:block;margin-bottom:.75rem}
-  .sbadge{display:inline-flex;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:1.25rem}
-  header h1{font-family:'Fraunces',serif;font-size:clamp(1.4rem,4vw,2.1rem);color:#fff;line-height:1.2;margin-bottom:.5rem}
-  header p{color:rgba(255,255,255,.65);font-size:.9rem;font-weight:300;max-width:460px}
-  .pw{max-width:660px;margin:0 auto;padding:1.25rem 1.5rem 0}
-  .pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .pl{font-size:12px;color:var(--text-light)}
-  .pc{font-size:12px;font-weight:500;color:var(--purple-dark)}
-  .ptr{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
-  .pf{height:100%;background:var(--purple);border-radius:4px;transition:width .5s cubic-bezier(.22,1,.36,1)}
-  main{max-width:660px;margin:0 auto;padding:2rem 1.5rem 4rem}
-  .qp{display:none;animation:fu .35s ease}
-  .qp.active{display:block}
-  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  .qnum{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--purple);font-weight:500;margin-bottom:.75rem}
-  .qt{font-family:'Fraunces',serif;font-size:clamp(1.05rem,3vw,1.35rem);color:var(--text-dark);line-height:1.4;margin-bottom:.4rem}
-  .qs{font-size:.85rem;color:var(--text-light);margin-bottom:1.75rem;font-style:italic}
-  .scenario-box{background:var(--purple-pale);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:.9rem 1.1rem;margin-bottom:1.5rem;font-size:.87rem;color:var(--text-mid);line-height:1.6}
-  .scenario-box strong{color:var(--purple-dark)}
-  .posture-tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-bottom:.75rem}
-  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
-  .opt{padding:1rem 1.25rem;background:var(--white);border:1.5px solid var(--border);border-radius:14px;cursor:pointer;transition:all .18s;display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:var(--text-dark);line-height:1.5;text-align:left;font-family:'Work Sans',sans-serif}
-  .opt:hover{border-color:var(--purple);background:var(--purple-pale)}
-  .opt.sc{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark)}
-  .opt.sw{border-color:var(--coral);background:var(--coral-pale);color:var(--coral)}
-  .opt.sk{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark);opacity:.6}
-  .opt.disabled{cursor:default;pointer-events:none}
-  .ol{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;color:var(--text-light);transition:all .18s}
-  .opt:hover .ol{border-color:var(--purple);color:var(--purple)}
-  .opt.sc .ol{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
-  .opt.sw .ol{background:var(--coral);border-color:var(--coral);color:#fff}
-  .opt.sk .ol{background:var(--teal);border-color:var(--teal);color:#fff}
-  .fb{border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;font-size:.88rem;line-height:1.7;display:none;animation:fu .3s ease}
-  .fb.show{display:block}
-  .fb.correct{background:var(--teal-light);border:1px solid #de8a68;color:var(--teal-dark)}
-  .fb.wrong{background:var(--coral-pale);border:1px solid #F5C4B3;color:var(--coral)}
-  .fbl{font-weight:500;margin-bottom:4px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-  .fbb{color:var(--text-mid)}
-  .fb.correct .fbb{color:var(--teal-dark)}
-  .nb{display:none;width:100%;padding:13px;background:var(--purple-dark);border:none;border-radius:12px;font-family:'Work Sans',sans-serif;font-size:.95rem;font-weight:500;color:#fff;cursor:pointer;transition:background .2s}
-  .nb.show{display:block}
-  .nb:hover{background:var(--purple)}
-  .rp{display:none;animation:fu .4s ease}
-  .rp.active{display:block}
-  .rc{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden}
-  .rh{background:var(--purple-deep);padding:2rem;color:#fff;text-align:center}
-  .sc-circle{width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;flex-direction:column}
-  .sn{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;line-height:1}
-  .sd{font-size:12px;opacity:.65}
-  .rh h2{font-family:'Fraunces',serif;font-size:1.4rem;margin-bottom:6px}
-  .rh p{font-size:.85rem;opacity:.7}
-  .rb{padding:2rem}
-  .ml{display:inline-block;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:1.25rem}
-  .ri{font-size:.92rem;color:var(--text-mid);line-height:1.75;margin-bottom:1.5rem}
-  .ri strong{color:var(--purple-dark)}
-  .qrev h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:1rem;font-weight:500}
-  .ritem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem;align-items:flex-start}
-  .ritem:last-child{border-bottom:none}
-  .rdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:6px}
-  .dot-c{background:var(--teal)}.dot-w{background:var(--coral)}
-  .rq{color:var(--text-mid);flex:1}
-  .fs{background:var(--purple-pale);border:1px solid var(--purple-light);border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.5rem;font-size:.88rem;color:var(--purple-dark);line-height:1.7}
-  .fs strong{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;opacity:.7}
 
-/* ── PDF PRINT STYLES ── */
-.pdf-bar {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: #15503c;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  z-index: 9999;
-  box-shadow: 0 -2px 12px rgba(5,30,22,0.15);
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-.pdf-bar-text { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 300; }
-.pdf-bar-text strong { color: #fff; font-weight: 500; }
-.pdf-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 20px;
-  background: rgba(255,255,255,0.15);
-  border: 1.5px solid rgba(255,255,255,0.35);
-  border-radius: 6px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px; font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.pdf-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.6); }
-@media print {
-  .pdf-bar { display: none !important; }
-  .phase-btn, .step-btn, .prog-step, .pathway-step-btn,
-  .nb, .btn-back, .btn-next, .btn-assess,
-  .rating-btn, .domain-btn, .loop-btn, .loop-selector,
-  .signal-type, .pillar-pick, .commit-btn, .pc-btn,
-  .posture-tab, .posture-tabs, .wheel-pill, .cii-wheel,
-  .domain-selector, .situation-card, .recommendation-box,
-  .nav-btns, .nav-row, .score-input { display: none !important; }
-  .phase-panel, .step-panel, .posture-panel, .domain-panel,
-  .qp, .rp, .step-panel, .domain-panel { display: block !important; opacity: 1 !important; transform: none !important; }
-  .results-panel, .completion, .rp { display: block !important; }
-  body { font-size: 11pt !important; background: #fff !important; color: #000 !important; }
-  header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: inherit !important; text-decoration: none !important; }
-  * { animation: none !important; transition: none !important; }
-  .score-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  main, .section-inner, .hi { padding-bottom: 0 !important; }
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
 
 /* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
-body{background:#f8f5ee}
-h1,h2,h3{letter-spacing:-.005em}
-.fbv-hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%)!important;border-radius:4px;padding:30px 30px 28px!important;margin-bottom:26px!important;position:relative;overflow:hidden;
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
  box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
-body>header.fbv-hero{border-radius:0;margin-bottom:0!important;padding:3rem 2rem 2.6rem!important}
-.fbv-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
-.fbv-hero::before{display:none!important}
-.fbv-hero h1,.fbv-hero h1 *{color:#ede5d3!important;font-family:"Fraunces",Georgia,serif!important;font-weight:500!important;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
-.fbv-hero h1 em{color:#d0643a!important}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.fbv-hero h1 em{background:linear-gradient(180deg,#eaa385 0%,#d0643a 45%,#b04522 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
-.fbv-hero p,.fbv-hero li{color:rgba(237,229,211,.86)!important}
-.fbv-hero a{color:#de8a68!important}
-.fbv-hero .fbv-label,.fbv-hero [class*=label],.fbv-hero [class*=tag],.fbv-hero [class*=eyebrow],.fbv-hero [class*=badge]{color:#de8a68!important;background:transparent!important;border-color:rgba(222,138,104,.45)!important;letter-spacing:.16em}
-.fbv-hero input,.fbv-hero textarea,.fbv-hero select{background:rgba(237,229,211,.1)!important;color:#ede5d3!important;border-color:rgba(237,229,211,.35)!important}
-.fbv-hero input::placeholder{color:rgba(237,229,211,.55)!important}
-.fbv-hero label{color:#de8a68!important}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
 ::selection{background:#b04522;color:#fbf4e8}
-@media print{.fbv-hero{background:none!important;box-shadow:none!important;padding:0!important}.fbv-hero::after{display:none}.fbv-hero h1,.fbv-hero h1 *,.fbv-hero p,.fbv-hero [class*=label]{color:#000!important;text-shadow:none!important}}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
 /* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.qq{border-top:1px solid var(--line);padding:14px 0 6px}
+.qq:first-of-type{border-top:0}
+.qq h3{font:600 17px var(--serif);color:var(--teal-dark);margin:0 0 4px}
+.qq .k{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.op{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 12px;margin:6px 0;font:15px var(--sans);cursor:pointer;color:var(--ink)}
+.op[aria-pressed=true]{border-color:var(--teal-dark);background:var(--teal-faint);font-weight:600}
+.bar{height:10px;background:var(--teal-faint);border-radius:5px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--copper)}
+.op.ok{border-color:#2c5a12;background:#eef6e8}.op.no{border-color:#9a3a1a;background:#fdf1ec}
+.qq .tag2{display:inline-block;font:600 11px var(--sans);color:var(--muted);margin-left:8px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-  <div class="hi">
-    <span class="ctag">Cities Are Alive · Section 04</span>
-    <div class="sbadge">✅ Decision-Making Test</div>
-    <h1>Test Your Decision-Making:<br>Applying the Mindset</h1>
-    <p>Six urban scenarios. For each, identify which professional posture the situation calls for — and why.</p>
-  </div>
-</header>
-<div class="pw">
-  <div class="pt"><span class="pl">Progress</span><span class="pc" id="pc">Question 1 of 6</span></div>
-  <div class="ptr"><div class="pf" id="pf" style="width:0%"></div></div>
-</div>
-<main>
-
-<div class="qp active" id="q0">
-  <p class="qnum">Question 1</p>
-  <div class="scenario-box"><strong>Scenario:</strong> A city's emergency response times have increased 35% over two years. You have full access to data, the problem scope is clear, and department heads agree something must change.</div>
-  <p class="qt">Which posture leads the response?</p>
-  <p class="qs">Consider which posture is built for bounded, evidence-available, goal-agreed problems.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(0,0,true)"><span class="ol">A</span>⚙️ Optimiser — analyse the data, map the inefficiencies, set targets, measure improvement</button>
-    <button class="opt" onclick="ans(0,1,false)"><span class="ol">B</span>🌉 Translator — bridge the gap between departments who have different data on the problem</button>
-    <button class="opt" onclick="ans(0,2,false)"><span class="ol">C</span>🌿 Steward — ensure that the response doesn't lock in a model that limits future options</button>
-    <button class="opt" onclick="ans(0,3,false)"><span class="ol">D</span>👂 Systems Listener — investigate what deeper pattern is producing the performance decline</button>
-  </div>
-  <div class="fb" id="fb0"></div>
-  <button class="nb" id="nb0" onclick="nxt(1)">Next →</button>
-</div>
-
-<div class="qp" id="q1">
-  <p class="qnum">Question 2</p>
-  <div class="scenario-box"><strong>Scenario:</strong> A major urban regeneration plan has strong technical backing. But several community groups feel the plan ignores the lived experience of long-term residents. The data is good. The trust is not.</div>
-  <p class="qt">Which posture does this situation primarily call for?</p>
-  <p class="qs">The technical problem is solved. Something else needs attention.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(1,0,false)"><span class="ol">A</span>⚙️ Optimiser — improve the communication strategy to better explain the technical evidence</button>
-    <button class="opt" onclick="ans(1,1,true)"><span class="ol">B</span>🌉 Translator — make community lived experience legible as a data source, and make the technical plan legible to community members</button>
-    <button class="opt" onclick="ans(1,2,false)"><span class="ol">C</span>🌿 Steward — protect the long-term integrity of the plan against short-term community opposition</button>
-    <button class="opt" onclick="ans(1,3,false)"><span class="ol">D</span>👂 Systems Listener — listen for weak signals in community feedback about deeper structural grievances</button>
-  </div>
-  <div class="fb" id="fb1"></div>
-  <button class="nb" id="nb1" onclick="nxt(2)">Next →</button>
-</div>
-
-<div class="qp" id="q2">
-  <p class="qnum">Question 3</p>
-  <div class="scenario-box"><strong>Scenario:</strong> There is enormous political pressure to approve a 30-year waste management concession. The financial terms are attractive. But the contract would lock the city into a model that makes circular economy transition nearly impossible.</div>
-  <p class="qt">Which posture must be activated — even at political cost?</p>
-  <p class="qs">This is about what happens to the city long after the decision-makers have moved on.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(2,0,false)"><span class="ol">A</span>⚙️ Optimiser — negotiate better financial terms within the existing contract structure</button>
-    <button class="opt" onclick="ans(2,1,false)"><span class="ol">B</span>🌉 Translator — explain the circular economy implications to political stakeholders who may not understand them</button>
-    <button class="opt" onclick="ans(2,2,true)"><span class="ol">C</span>🌿 Steward — name the lock-in clearly, build the evidence for why this decision forecloses future options, and hold the long-term position</button>
-    <button class="opt" onclick="ans(2,3,false)"><span class="ol">D</span>👂 Systems Listener — investigate whether there are weak signals from the waste sector that suggest this model is already becoming obsolete</button>
-  </div>
-  <div class="fb" id="fb2"></div>
-  <button class="nb" id="nb2" onclick="nxt(3)">Next →</button>
-</div>
-
-<div class="qp" id="q3">
-  <p class="qnum">Question 4</p>
-  <div class="scenario-box"><strong>Scenario:</strong> Civic engagement metrics look healthy — voter turnout is stable, community meetings are well-attended. But three experienced community organisers have separately told you they feel something has "gone quiet" in the city. Residents seem present but disengaged.</div>
-  <p class="qt">What does this situation require — and why?</p>
-  <p class="qs">The data says one thing. The people who know the city say another.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(3,0,false)"><span class="ol">A</span>⚙️ Optimiser — design a more rigorous engagement measurement framework to surface what the current metrics miss</button>
-    <button class="opt" onclick="ans(3,1,false)"><span class="ol">B</span>🌉 Translator — bridge the gap between institutional data and community experience by creating a shared language</button>
-    <button class="opt" onclick="ans(3,2,false)"><span class="ol">C</span>🌿 Steward — protect the integrity of the engagement process against premature conclusions based on anecdote</button>
-    <button class="opt" onclick="ans(3,3,true)"><span class="ol">D</span>👂 Systems Listener — take the qualitative signal seriously as an early warning, investigate what feedback loop might be producing a surface compliance that masks deeper disengagement</button>
-  </div>
-  <div class="fb" id="fb3"></div>
-  <button class="nb" id="nb3" onclick="nxt(4)">Next →</button>
-</div>
-
-<div class="qp" id="q4">
-  <p class="qnum">Question 5</p>
-  <div class="scenario-box"><strong>Scenario:</strong> Two city departments — health and housing — have been collecting data separately for five years. No one has ever compared the datasets. A junior analyst suspects that overlaying the data would reveal a spatial pattern linking housing instability to chronic illness that neither department has seen.</div>
-  <p class="qt">Which posture unlocks this situation?</p>
-  <p class="qs">The insight already exists in the data — it just needs the right move to surface it.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(4,0,false)"><span class="ol">A</span>⚙️ Optimiser — build a unified data platform that integrates both departments' datasets automatically</button>
-    <button class="opt" onclick="ans(4,1,true)"><span class="ol">B</span>🌉 Translator — facilitate the data comparison, make the joint pattern visible, and build the shared narrative that allows both departments to act on it together</button>
-    <button class="opt" onclick="ans(4,2,false)"><span class="ol">C</span>🌿 Steward — ensure that any data sharing respects privacy protections and the long-term governance of sensitive information</button>
-    <button class="opt" onclick="ans(4,3,false)"><span class="ol">D</span>👂 Systems Listener — listen to the junior analyst and investigate whether this pattern connects to other weak signals across the city</button>
-  </div>
-  <div class="fb" id="fb4"></div>
-  <button class="nb" id="nb4" onclick="nxt(5)">Next →</button>
-</div>
-
-<div class="qp" id="q5">
-  <p class="qnum">Question 6</p>
-  <div class="scenario-box"><strong>Scenario:</strong> A city is designing a major new mobility policy. The technical team is excellent. The community consultation was thorough. The long-term implications have been considered. But the policy team is about to launch without asking: which neighbourhood will experience the negative spillover effects first?</div>
-  <p class="qt">Which posture catches this blind spot?</p>
-  <p class="qs">Everything looks right. But something important hasn't been asked.</p>
-  <div class="opts">
-    <button class="opt" onclick="ans(5,0,false)"><span class="ol">A</span>⚙️ Optimiser — run an impact assessment to quantify the spillover effects before launch</button>
-    <button class="opt" onclick="ans(5,1,true)"><span class="ol">B</span>🌉 Translator — ask whose experience is missing from the policy room and make the spillover impacts legible to decision-makers before launch</button>
-    <button class="opt" onclick="ans(5,2,false)"><span class="ol">C</span>🌿 Steward — slow the launch to ensure the long-term equity implications have been fully mapped</button>
-    <button class="opt" onclick="ans(5,3,false)"><span class="ol">D</span>👂 Systems Listener — investigate whether there are weak signals from affected communities that the consultation process missed</button>
-  </div>
-  <div class="fb" id="fb5"></div>
-  <button class="nb" id="nb5" onclick="showR()">See my results →</button>
-</div>
-
-<div class="rp" id="res">
-  <div class="rc">
-    <div class="rh">
-      <div class="sc-circle"><span class="sn" id="sn">0</span><span class="sd">/ 6</span></div>
-      <h2 id="rt">Your mindset profile</h2>
-      <p id="rs"></p>
-    </div>
-    <div class="rb">
-      <div class="ml" id="ml"></div>
-      <div class="ri" id="ri"></div>
-      <div class="qrev"><h4>Your answers</h4><div id="rv"></div></div>
-      <div class="fs" id="fs"></div>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 4 · Quiz</div>
+  <h1>Choose the Posture<span class="pq">Postures and futures: eight situations</span></h1>
+  <p class="lede">Eight situations: five ask which posture should lead, three ask how to keep the future open. Each has one best answer and a short explanation that covers every option. Most situations need more than one posture; the question is which one goes first.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
     </div>
   </div>
+  <section class="card" id="qs"></section>
+  <section class="card">
+    <h2>Your result</h2>
+    <div id="res"></div>
+    <div class="actions no-print"><button class="btn ghost" id="reset">Start again</button></div>
+  </section>
+  <p class="privacy">Your answers stay in this browser. Nothing is sent anywhere. Question 8 uses type averages from the City Intelligence Index, version 1, 2020 to 2024. The other situations are illustrations.</p>
 </div>
-</main>
 <script>
-const qs=[
-  {s:"Emergency response times",c:0,posture:"Optimiser",f:[
-    {t:'correct',l:'Optimiser — right call',b:'Exactly right. This is the Optimiser\'s home: a bounded problem, clear data, agreed goal. Analyse the routing, the dispatch protocols, the resource positioning. Set targets. Measure. This does not need a systems listener — it needs precision and evidence.'},
-    {t:'wrong',l:'Translator is not the lead here',b:'Translation is valuable when there\'s a gap between data and understanding across stakeholders. Here the data is agreed and the goal is shared. The Optimiser moves first.'},
-    {t:'wrong',l:'Steward is not the lead here',b:'There are no significant lock-in risks in optimising emergency response times. The Steward posture is for decisions that foreclose future options — this is a performance improvement problem.'},
-    {t:'wrong',l:'Systems Listener is not the lead',b:'The Systems Listener is valuable when the data says one thing but the reality says another, or when something below the surface needs to be heard. Here the data is clear and the problem is bounded. Act.'}
-  ]},
-  {s:"Regeneration plan with community mistrust",c:1,posture:"Translator",f:[
-    {t:'wrong',l:'Communication is not translation',b:'Improving communication assumes the technical case just needs to be explained better. But the community\'s concern is not that they don\'t understand the plan — it\'s that their experience isn\'t in it. That requires translation, not communication.'},
-    {t:'correct',l:'Translator — right call',b:'Correct. The technical problem is solved. The gap is between two forms of knowledge: institutional data and lived experience. The Translator makes lived experience legible as data — and makes the plan legible in the community\'s terms. This is not compromise; it\'s intelligence.'},
-    {t:'wrong',l:'Steward can become a barrier here',b:'Protecting the plan against "short-term opposition" frames community concern as a noise problem rather than a signal. In this scenario, the community knows something the technical team doesn\'t. Steward thinking that defends the status quo prevents the system from learning.'},
-    {t:'wrong',l:'Systems Listener is part of the answer, not the lead',b:'Listening for deeper grievances is valuable — and would happen within the Translator process. But the primary move is bridging: making both forms of knowledge visible to each other. Translate first, listen throughout.'}
-  ]},
-  {s:"30-year waste management lock-in",c:2,posture:"Steward",f:[
-    {t:'wrong',l:'Optimising a bad deal is still a bad deal',b:'Better financial terms within the wrong structure is the Optimiser solving the wrong problem. The core issue is not the contract price — it\'s the 30-year foreclosure of circular economy capacity.'},
-    {t:'wrong',l:'Translation helps but doesn\'t protect',b:'Explaining the implications is necessary — but explanation alone won\'t stop a contract signing under political pressure. The Steward doesn\'t just explain the risk; they hold the position and make the future cost visible in terms decision-makers cannot ignore.'},
-    {t:'correct',l:'Steward — right call',b:'Exactly. This is the Steward\'s essential moment: when short-term political and financial incentives are about to lock in a path that closes options for decades. The Steward names the path dependency clearly, builds the evidence, and holds the position — even at political cost. The city in 30 years cannot speak. The Steward speaks for it now.'},
-    {t:'wrong',l:'Listening is too passive here',b:'Investigating whether the model is becoming obsolete is interesting — but the decision is imminent. The Systems Listener posture is for early-warning situations. This requires the Steward to act on what is already known.'}
-  ]},
-  {s:"'Gone quiet' civic engagement signal",c:3,posture:"Systems Listener",f:[
-    {t:'wrong',l:'Better metrics ≠ better understanding',b:'Refining the measurement framework is Optimiser thinking applied to a signal that might not be a measurement problem at all. If residents are performing engagement while disengaging in reality, better metrics will measure the performance more accurately — not reveal what\'s underneath it.'},
-    {t:'wrong',l:'Translation is not the first move',b:'Building a shared language is valuable — but it presupposes that the problem is about communication between parties. The experienced organisers aren\'t failing to communicate; they\'re sending a signal. The Systems Listener hears it before the Translator bridges it.'},
-    {t:'wrong',l:'Steward protects against premature conclusions',b:'Defending against anecdote is a legitimate concern — but in this case the anecdote is coming from three experienced, independent observers. Dismissing it as anecdotal is a way of protecting a comfortable narrative against an uncomfortable signal.'},
-    {t:'correct',l:'Systems Listener — right call',b:'The Systems Listener is activated when data says one thing and experienced observers say another. Three independent community organisers noticing the same phenomenon is a pattern, not an anecdote. The question "what feedback loop is producing surface compliance that masks disengagement?" is exactly the right systems question — and it will lead somewhere the metrics won\'t.'}
-  ]},
-  {s:"Health and housing data never compared",c:1,posture:"Translator",f:[
-    {t:'wrong',l:'Platform is infrastructure, not insight',b:'Building a data integration platform is a useful long-term investment — but it doesn\'t produce the insight. The insight requires a human who brings the datasets together, sees the pattern, and builds the narrative that allows two different departments to act on it.'},
-    {t:'correct',l:'Translator — right call',b:'The data exists. The pattern is likely there. What\'s missing is the bridge — someone who can bring the datasets together, surface the joint pattern, and build the story that allows health and housing to see themselves as part of the same system. This is the Translator at their most valuable: making the invisible visible across institutional silos.'},
-    {t:'wrong',l:'Steward is not the first move',b:'Privacy governance is important — but it is a constraint on how the translation happens, not a reason to delay it. The Steward sets the guardrails; the Translator does the work.'},
-    {t:'wrong',l:'Systems Listener has already done its work',b:'The Systems Listener is the junior analyst who noticed the pattern in the first place. That signal has been detected. Now the Translator must surface it into a form that departments can act on.'}
-  ]},
-  {s:"Mobility policy missing spillover question",c:1,posture:"Translator",f:[
-    {t:'wrong',l:'Impact assessment is Optimiser — but misses the human',b:'A quantified spillover assessment is useful — but it treats affected residents as a data category. The blind spot here is that a specific community\'s experience hasn\'t entered the room. The Translator brings their voice in before the policy launches, not as a footnote.'},
-    {t:'correct',l:'Translator — right call',b:'The missing question — "who bears the negative effects first?" — is a question about whose experience is absent from the decision. The Translator\'s job is exactly this: actively asking which perspectives are missing, and making the spillover experience legible to decision-makers before it becomes a problem they have to manage after the fact.'},
-    {t:'wrong',l:'Steward would slow the process unnecessarily',b:'There is no major lock-in risk here — the policy can be modified. The issue is not the long-term options; it is the immediate equity blind spot. Slowing the launch for a full long-term mapping exercise would be Steward over-application to a Translator problem.'},
-    {t:'wrong',l:'Systems Listener has already been heard',b:'The Systems Listener is the person who noticed the missing question. The signal has been detected. Now the Translator brings the affected community\'s experience into the policy room before launch.'}
-  ]}
-];
-const ua=[];
-function ans(qi,oi,correct){
-  const p=document.getElementById('q'+qi);
-  p.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
-  p.querySelectorAll('.opt')[oi].classList.add(correct?'sc':'sw');
-  if(!correct)p.querySelectorAll('.opt')[qs[qi].c].classList.add('sk');
-  const f=qs[qi].f[oi];
-  const fb=document.getElementById('fb'+qi);
-  fb.className='fb show '+(correct?'correct':'wrong');
-  fb.innerHTML=`<div class="fbl">${f.l}</div><div class="fbb">${f.b}</div>`;
-  document.getElementById('nb'+qi).classList.add('show');
-  ua[qi]=correct;
-  document.getElementById('pf').style.width=((qi+1)/6*100)+'%';
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const Q=[
+ {g:'Postures',t:'Bin collection keeps failing in three districts. The route data is clear, everyone agrees on the goal, and nothing about the fix would be hard to undo. Which posture should lead?',o:['The Systems Listener, to find the deeper pattern','The Optimiser, to redesign the routes and measure the result','The Translator, to bring the districts into the conversation','The Steward, to protect the long-term model'],c:1,
+  f:'The Optimiser should lead: the goal is agreed, the evidence is trusted, the gap is measurable and nothing is locked in. That is the situation it is built for. Listening, translating and stewarding all have their moments; here they would slow down a fix that the city already understands.'},
+ {g:'Postures',t:'A regeneration plan has strong technical evidence, but residents of the area say it ignores how they actually live there. What does the situation call for first?',o:['Better communication of the technical evidence','Pressing ahead, since the evidence is strong','Making residents’ experience readable to the planners, and the plan readable to residents','A fresh round of data collection'],c:2,
+  f:'The Translator leads: residents’ experience has to become readable to the planners, and the plan readable to residents. The evidence is strong and the trust is missing, so the gap sits between two kinds of knowledge. Explaining the evidence harder, pressing ahead or collecting more data all treat it as a shortage of facts.'},
+ {g:'Postures',t:'A 30-year concession for waste collection offers attractive terms. It would also make it very hard to change how the city handles waste for a generation. Which posture must be heard, even if it costs support?',o:['The Steward','The Optimiser','The Translator','The Systems Listener'],c:0,
+  f:'The Steward must be heard: the decision would close options for decades, and those who will live with it are not in the room. Its job is to name the lock-in and ask how easy the contract would be to undo. The Optimiser would improve the terms, the Translator would explain them, and the Listener would look for patterns; none of them holds the long view on its own.'},
+ {g:'Postures',t:'Calls to a city helpline about loneliness have risen for two years. Nobody can say why, and the usual figures look stable. Which posture leads?',o:['The Optimiser, to shorten waiting times on the helpline','The Steward, to protect the helpline’s budget','The Translator, to explain the figures to councillors','The Systems Listener, to find out what callers, and front-line staff, are noticing'],c:3,
+  f:'The Systems Listener leads: nobody understands what is happening yet, and the figures and the calls disagree. Listening to callers and front-line staff is how a pattern gets a name. Shorter waiting times, a protected budget and a clearer briefing all act before anyone knows what they are acting on.'},
+ {g:'Postures',t:'What is the blind spot of the Translator?',o:['It trusts figures too much','It can keep everyone talking while nothing is decided','It refuses any decision that carries risk','It acts before the pattern is understood'],c:1,
+  f:'The Translator’s blind spot is that it can keep everyone talking while nothing is decided. Setting a date for the decision before the conversations start guards against it. Trusting figures too much belongs to the Optimiser, refusing risk to the Steward, and the Listener’s risk runs the other way: listening for too long.'},
+ {g:'Futures',t:'A city plans its schools from a single forecast of how many children it will have in 2040. What does futures thinking add?',o:['A more accurate forecast','A longer time horizon','Several plausible futures, and a test of whether the plan still works in each','A larger contingency budget'],c:2,
+  f:'Futures thinking adds several plausible futures, and a test of whether the plan still works in each. A plan that works in only one future is a gamble; one that works in most is a strategy. A better forecast, a longer horizon or a bigger reserve all still rest on one guess about the future.'},
+ {g:'Futures',t:'Which of these first moves keeps the most options open?',o:['A two-year trial closing one street to cars, with counts before and after','A new road junction on the edge of the city','A 25-year contract for a single bus operator','Rezoning farmland for a car-dependent housing estate'],c:0,
+  f:'The two-year trial with counts before and after keeps the most options open: it is easy to undo, and it teaches the city something before it commits. A junction, a long single-operator contract and a car-dependent estate each set a path for decades, and each would be hard and costly to reverse.'},
+ {g:'Futures',t:'Between 2020 and 2024, nitrogen dioxide fell in most types of European city, while in four of the six types more people used the car as their main way to travel or there were more cars per resident. What does path-dependency thinking ask about this?',o:['Whether the nitrogen dioxide figures are accurate','Which of the two trends will be easier to reverse, and what today’s decisions add to each','Whether cars should be banned','Which type of city performed best'],c:1,
+  f:'Path-dependency thinking asks which of the two trends will be easier to reverse, and what today’s decisions add to each. Car habits, roads and car-dependent districts shape the choices a city will have later. Checking accuracy, calling for a ban or ranking the types all skip the question of what is being locked in.'}];
+const RT=[2,3,1,0,3,1,2,0],ROT=i=>[0,1,2,3].map(p=>(p-RT[i]+4)%4);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s4_quiz',ROLEKEY='caa_role',N=Q.length;
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={a:Array(N).fill(null)};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function draw(){
+  $('#qs').innerHTML=Q.map((q,i)=>{const a=S.a[i];return `<div class="qq"><div class="k">Question ${i+1} of ${N}<span class="tag2">${q.g}</span></div><h3>${q.t}</h3>${ROT(i).map(j=>[q.o[j],j]).map(([o,j])=>`<button type="button" class="op${a!=null?(j===q.c?' ok':(j===a?' no':'')):''}" data-q="${i}" data-o="${j}" aria-pressed="${a===j}"${a!=null?' disabled':''}>${o}</button>`).join('')}${a!=null?`<div class="auto"><b>${a===q.c?'Right.':'Not quite.'}</b> ${q.f}</div>`:''}</div>`}).join('');
+  $$('.op').forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(S.a[i]!=null)return;S.a[i]=+b.dataset.o;save();draw()});
+  const done=S.a.filter(x=>x!=null).length;
+  if(done<N){$('#res').innerHTML=`<p class="muted" style="margin:0">${done} of ${N} answered. Your result appears when all ${N} are done.</p>`;return}
+  const sc=S.a.reduce((s,x,i)=>s+(x===Q[i].c?1:0),0);
+  const p=sc>=7?['You choose the posture','You read what a situation needs before you act, and you keep the future open. The final section asks you to commit to one move.']:sc>=4?['The postures are taking shape','Most of it is there. The explanations you missed usually turn on one question: does anyone yet understand what is happening?']:['Worth another look','Rewatch the two videos, then sort a real situation in The Four Postures. The postures land faster on a problem you know.'];
+  $('#res').innerHTML=`<div class="panel"><h3>${p[0]}</h3><div class="bar"><i style="width:${sc/N*100}%"></i></div><p class="small muted">${sc} of ${N} correct</p><p>${p[1]}</p><p style="margin:0"><strong>${ROLES[role]}:</strong> ${role==='inside'?'Before your next meeting on your problem, decide which posture you will lead with, and which you will ask someone else to bring.':'In the next plan you review, find the decision that would be hardest to undo, and ask whether it needs to come first.'}</p></div>`;
 }
-function nxt(n){
-  document.getElementById('q'+(n-1)).classList.remove('active');
-  document.getElementById('q'+n).classList.add('active');
-  document.getElementById('pc').textContent='Question '+(n+1)+' of 6';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function showR(){
-  document.getElementById('q5').classList.remove('active');
-  document.getElementById('pf').style.width='100%';
-  document.getElementById('pc').textContent='Complete';
-  const score=ua.filter(Boolean).length;
-  document.getElementById('sn').textContent=score;
-  let title,sub,label,lstyle,insight,forward;
-  if(score===6){
-    title='The postures are embodied';sub='You can read situations and switch with precision.';
-    label='🧠 Fluid practitioner';lstyle='background:var(--purple-pale);color:var(--purple-dark)';
-    insight='You identified the right posture in every scenario — including the subtle distinctions between Translator and Systems Listener, and between Steward and Optimiser. <strong>This is the core skill of the City Intelligence Mindset.</strong> Section 05 will show you how to embed this into daily practice.';
-    forward='<strong>Your next step:</strong> The self-assessment bonus material will help you identify which posture you rely on most — and which you underuse. That\'s your growth edge.';
-  } else if(score>=4){
-    title='Strong situational reading';sub='Most postures are landing — one or two distinctions to sharpen.';
-    label='🔄 Developing fluency';lstyle='background:var(--amber-pale);color:var(--amber-dark)';
-    insight='You have a strong grasp of when to Optimise and when to Steward. The most common confusion at this level is between <strong>Translator and Systems Listener</strong> — they often work together, but the Translator bridges while the Listener detects. Keep that distinction sharp.';
-    forward='<strong>Your next step:</strong> Review the framework card bonus material — the scenario table showing when each posture activates will consolidate the distinctions you\'re still developing.';
-  } else {
-    title='The postures are taking shape';sub='The scenario-based logic takes time to internalise.';
-    label='⚙️ Building';lstyle='background:var(--purple-pale);color:var(--purple-dark)';
-    insight='Choosing the right posture in complex situations is a skill — it requires internalising not just what each posture does, but what it costs when overused. <strong>The feedback on each question is where the real learning is.</strong> Go back through the scenarios slowly.';
-    forward='<strong>Your next step:</strong> Use the self-assessment bonus material to understand which postures you naturally gravitate toward — that will explain which scenarios felt intuitive and which felt hard.';
-  }
-  document.getElementById('rt').textContent=title;
-  document.getElementById('rs').textContent=sub;
-  document.getElementById('ml').textContent=label;
-  document.getElementById('ml').style.cssText=lstyle+';padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;';
-  document.getElementById('ri').innerHTML=insight;
-  document.getElementById('fs').innerHTML=forward;
-  document.getElementById('rv').innerHTML=qs.map((q,i)=>`<div class="ritem"><span class="rdot ${ua[i]?'dot-c':'dot-w'}"></span><span class="rq">${q.s} → <strong>${q.posture}</strong></span></div>`).join('');
-  document.getElementById('res').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+$('#reset').onclick=()=>{S={a:Array(N).fill(null)};save();draw();scrollTo(0,0)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
 </script>
-
-<!-- PDF DOWNLOAD BAR -->
-<div class="pdf-bar">
-  <span class="pdf-bar-text"><strong>Cities Are Alive</strong> · Dr. Fatime Barbara Hegyi &nbsp;·&nbsp; <a href="https://fatimebarbara.vision/learning-hub/" style="color:rgba(255,255,255,0.7);text-decoration:none;">fatimebarbara.vision/learning-hub</a></span>
-  <button class="pdf-btn" onclick="window.print()">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-    Download as PDF
-  </button>
-</div>
-
-<script>/* site design: dark header band */(function(){var h=document.querySelector('h1');if(!h)return;var c=h.closest('header,.hero');if(c){c.classList.add('fbv-hero');return}
-var p=h.parentNode;if(p!==document.body&&/(^|[\s_-])(header|hero|head)([\s_-]|$)/i.test(p.className||'')){p.classList.add('fbv-hero');return}
-var ok=function(e){return e&&!e.querySelector('button,input,textarea,select,svg,canvas,table')};
-var s=h,e=h,x=h.previousElementSibling;while(x&&ok(x)&&/^(P|SPAN|DIV|SMALL)$/.test(x.tagName)&&x.textContent.trim().length<140){s=x;if(x!==h)x.classList.add('fbv-label');x=x.previousElementSibling}
-x=h.nextElementSibling;while(x&&ok(x)&&x.tagName==='P'){e=x;x=x.nextElementSibling}
-var w=document.createElement('div');w.className='fbv-hero';p.insertBefore(w,s);var n=s;while(n){var nx=n.nextElementSibling;w.appendChild(n);if(n===e)break;n=nx}})();</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>
