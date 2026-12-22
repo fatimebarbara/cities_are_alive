@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2 · The Four-Year Wait · Cities Are Alive</title>
+<style>
+
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+
+/* ==== Pace of change ==== */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px var(--sans);padding:9px 12px;cursor:pointer;color:var(--teal-dark)}
+.pill:disabled{opacity:.35;cursor:default}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;min-height:34px}
+.order span{background:var(--teal-faint);border-radius:3px;padding:6px 10px;font:600 13px var(--sans);color:var(--teal-dark)}
+.order span b{color:var(--copper);margin-right:6px}
+.chart svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{font:600 13px var(--sans);color:var(--copper);margin-top:8px}
+input[type=range]{width:100%}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+select.sel{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans);background:#fff}
+label.f{display:block;font:600 14px var(--sans);color:var(--teal-dark);margin:14px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:#fff;min-height:70px}
+textarea:focus{outline:3px solid var(--p5);border-color:transparent}
+.auto{background:#fdf7f2;border-left:3px solid var(--copper);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0 0;font-size:15px}
+.note{background:#fff;border:1px dashed var(--copper);border-radius:4px;padding:14px 16px;font:400 16px/1.55 var(--serif);white-space:pre-wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chain{display:flex;align-items:stretch;gap:0;margin:12px 0 4px;flex-wrap:wrap}
+.lk{flex:1 1 110px;border:2px solid var(--teal-dark);border-radius:22px;padding:10px 8px;text-align:center;font:600 13.5px var(--sans);color:var(--teal-dark);background:#fff;cursor:pointer;margin:4px}
+.lk small{display:block;font:400 11.5px var(--sans);color:var(--muted);margin-top:2px}
+.lk[aria-pressed=true]{background:var(--teal-dark);color:#fff}.lk[aria-pressed=true] small{color:#dfe9e4}
+.lk.broke{border-color:var(--copper);border-style:dashed;background:#fdf7f2;color:#9a3a1a}
+.brk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.brk button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 6px;font:600 13px var(--sans);color:var(--teal-dark);cursor:pointer}
+.brk button[aria-pressed=true]{background:var(--copper);color:#fff;border-color:var(--copper)}
+.panel{border-left:3px solid var(--copper);background:#fdf7f2;border-radius:0 4px 4px 0;padding:12px 16px;margin-top:8px}
+.panel h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.panel p{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1.2fr 2fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.mrow .opts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .opts button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 10px;font:500 13px var(--sans);cursor:pointer}
+.mrow .opts button[aria-pressed=true]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+@media (max-width:680px){.brk{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.m{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;font:500 14px var(--sans)}
+.m b{display:block;font:600 20px var(--serif)}.m.up b{color:#2c5a12}.m.dn b{color:#9a3a1a}
+.m small{color:var(--muted)}
+.walk{display:grid;grid-template-columns:1fr 1.6fr;gap:6px 12px;align-items:start}
+.walk .q{font:600 14px var(--sans);color:var(--teal-dark);padding-top:8px}.walk .q small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+.walk input{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+@media (max-width:680px){.pair,.walk{grid-template-columns:1fr}}
+.loopwrap{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.loopwrap svg{width:100%;height:auto;display:block}
+@media (max-width:680px){.loopwrap{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:20px}.steps li{margin:0 0 6px;opacity:.28}.steps li.on{opacity:1}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.sig button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 10px;text-align:left;font:500 14px/1.35 var(--sans);color:var(--ink);cursor:pointer}
+.sig button[aria-pressed=true]{border-color:var(--copper);background:#fdf7f2}
+.lrow{display:grid;grid-template-columns:28px 1fr 215px;gap:8px;align-items:center;margin:6px 0}
+.lrow b{font:600 15px var(--serif);color:var(--copper);text-align:center}
+.lrow input{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 10px;font:15px var(--sans)}
+.lrow select{border:1px solid var(--line);border-radius:4px;padding:9px 8px;font:14px var(--sans);background:#fff}
+@media (max-width:680px){.lrow{grid-template-columns:24px 1fr}.lrow select{grid-column:2}}
+.verdict{font:600 20px var(--serif);color:var(--teal-dark);margin:4px 0}
+
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:11px 12px;text-align:left;font:600 14px/1.3 var(--sans);color:var(--teal-dark);cursor:pointer}
+.pick button small{display:block;font:400 12.5px/1.35 var(--sans);color:var(--muted);margin-top:3px}
+.pick button[aria-pressed=true]{border-color:var(--copper);background:#fdf7f2;box-shadow:inset 0 0 0 1px var(--copper)}
+.pick button:disabled{opacity:.45;cursor:default}
+.pick button .c{float:right;font:600 12px var(--sans);color:#9a3a1a;margin-left:6px}
+.mayor{border:1px solid var(--line);border-top:4px solid var(--mc);border-radius:6px;padding:12px 14px;background:#fff}
+.mayor h3{margin:0 0 6px;font:600 18px var(--serif);color:var(--teal-dark)}
+.mayor ul{margin:0;padding-left:18px}.mayor li{margin:0 0 3px;font-size:15px}
+.frame{display:block;width:100%;height:560px;border:0;margin-top:12px;border-radius:14px}
+.rt{width:100%;border-collapse:collapse;font:400 14.5px var(--sans);margin:10px 0}
+.rt th,.rt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.rt th:first-child,.rt td:first-child{text-align:left}.rt th{font-weight:600;color:var(--teal-dark)}
+.rt tr.tot td{font-weight:600}
+.lock{color:var(--muted);font-style:italic;margin:6px 0 0}
+.step2{margin:14px 0 4px;font-weight:600;color:var(--teal-dark)}
+.cmp svg{width:100%;height:auto;display:block;margin-top:6px}
+@media (max-width:680px){.pick{grid-template-columns:1fr 1fr}}
+@media print{.frame,.pick button[aria-pressed=false]{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Cities Are Alive · Section 2 · Bonus Material</div>
+  <h1>The Four-Year Wait<span class="pq">Judge two mayors after one year, then again after four</span></h1>
+  <p class="lede">A shock hits a city. Two mayors have the same budget and spend it differently. You judge them after one year, and then see what the delay was hiding. The city runs in Syn.city, the simulator built on the City Intelligence Index. Allow 15 minutes.</p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who works…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">with cities from outside</button>
+    </div>
+  </div>
+  <div class="bridge">From the videos: every loop takes time, and the answer to a decision often arrives after we have stopped looking for it.</div>
+
+  <section class="card">
+    <h2>1 · A city and a shock</h2>
+    <p style="margin:0">Choose the type closest to a city you know.</p>
+    <div class="pick" id="types"></div>
+    <p class="step2">What hits it?</p>
+    <div class="pick" id="shocks"></div>
+    <p class="lock" id="wait">Loading the simulator…</p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Two mayors, one budget</h2>
+    <div class="two" id="mayors"></div>
+    <div id="s2"></div>
+    <div id="slot2"></div>
+    <div id="s2b"></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · What the first year hid</h2>
+    <div id="s3"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Your turn as mayor</h2>
+    <div id="s4"></div>
+    <div id="slot4"></div>
+    <div id="s4b"></div>
+  </section>
+
+  <section class="card">
+    <h2>5 · The wait in your own work</h2>
+    <label class="f" for="fix">A decision or project whose results you are waiting for</label>
+    <textarea id="fix" placeholder="We paid households to replace paving with soil and plants."></textarea>
+    <p class="small muted" id="from1" style="margin:4px 0 0"></p>
+    <div class="two">
+      <div><label class="f" for="judge">When will people first judge it?</label><select class="sel" id="judge"></select></div>
+      <div><label class="f" for="show">When could it really show?</label><select class="sel" id="show"></select></div>
+    </div>
+    <div id="gap"></div>
+    <label class="f" for="early">What could you show at that first judgement that tells you it is on its way?</label>
+    <textarea id="early" placeholder="How many yards were done, and whether the worst street held more water in the last storm."></textarea>
+    <label class="f" for="mean">Who needs help while the slow part grows, and what would help them now?</label>
+    <textarea id="mean" placeholder="Ground-floor tenants. Pumps and a number that answers at night."></textarea>
+  </section>
+
+  <section class="card">
+    <h2>My four-year wait</h2>
+    <p class="small muted">Take it to the next meeting where someone asks for results.</p>
+    <div class="note" id="note"></div>
+    <div class="actions no-print"><button class="btn" id="copy">Copy</button><button class="btn ghost" onclick="window.print()">Save as PDF</button><button class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
+
+  <p class="privacy">Your answers stay in this browser. The simulator loads from fatimebarbara.vision and is told only which city, shock and decisions you choose. The starting scores are the 2024 averages of the six city types in the City Intelligence Index, version 1. The size of each shock and the speed of each decision are teaching assumptions, so read the results as a way of thinking, never as a forecast.</p>
+</div>
+
+<script>
+const SIM='https://fatimebarbara.vision/en/syn-city/';
+const ROLES={inside:'If you work inside a city',outside:'If you work with cities from outside'};
+const PLANS={A:{n:'Mayor A',h:'Help now',c:'#b04522',d:['support','health','digital']},B:{n:'Mayor B',h:'Build slowly',c:'#0e3b2c',d:['assembly','cool','retrofit']}};
+const WHEN=['Within a few months','After about one year','After two years','After three or four years','Later than that'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='caa_s2_bm2',ROLEKEY='caa_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+// r: results per run. A1/B1 stop at year one, A4/B4 at year four, M is the learner's mix.
+const blank=()=>({city:'',shock:'',r:{},back:'',mix:[],tries:0,fix:'',judge:-1,show:-1,early:'',mean:''});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let prev='';try{prev=(JSON.parse(localStorage.getItem('caa_s1_bm1')||'{}').prob||'').trim()}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+const sg=x=>{const r=Math.round(x*10)/10;return (r>0?'+':r<0?'−':'')+Math.abs(r).toFixed(1)};
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const note1=t=>`<p style="margin:0"><strong>${ROLES[role]}:</strong> ${t}</p>`;
+// ---------- the simulator, embedded in course mode ----------
+let L=null,busy='';
+const FR={};// two frames: one in part 2, one in part 4, so the city runs where the learner is working
+function frame(slot){const f=document.createElement('iframe');f.className='frame';f.title='Syn.city simulator';f.src=SIM+'?course=1';FR[slot]=f;$('#slot'+slot).appendChild(f)}
+const ORG=new URL(SIM,location.href).origin;
+const dec=id=>L.decisions.find(d=>d.id===id),nm=(k,id)=>(L[k].find(x=>x.id===id)||{}).n||'';
+addEventListener('message',e=>{
+  const k=Object.keys(FR).find(k=>FR[k].contentWindow===e.source);if(!k||e.origin!==ORG)return;
+  const m=e.data||{};
+  if(m.syn==='ready'){L=m;draw();if(S.city)tell(k,{syn:'city',city:S.city})}
+  if(m.syn==='size'&&m.h>50)FR[k].style.height=m.h+'px';
+  if(m.syn==='done'&&m.id===busy){S.r[busy]={act:m.act,none:m.none};const b=busy;busy='';save();draw();const t={A1:'s2b',B1:'s2b',A4:'s3',B4:'s3',M:'s4b'}[b];if(S.r.A1&&S.r.B1&&(k==4||b[1]==='1'||(S.r.A4&&S.r.B4)))$('#'+t).scrollIntoView({behavior:'smooth',block:'start'})}
+});
+const tell=(k,m)=>FR[k].contentWindow.postMessage(m,ORG);
+function sim(id,plan,label,from,stop){const k=id==='M'?4:2;busy=id;draw();FR[k].scrollIntoView({behavior:'smooth',block:'nearest'});tell(k,{syn:'run',id,city:S.city,shock:S.shock,plan,label,from,stop})}
+setTimeout(()=>{if(!L)$('#wait').innerHTML='The simulator has not loaded. Check your connection and reload this page. If your network blocks it, you can still do part 5, or try the simulator at <a href="'+SIM+'" target="_blank" rel="noopener">fatimebarbara.vision</a>.'},12000);
+// change in the overall score from the start, at a given year index (2 = year one, 5 = year four)
+const ov=(id,y)=>mean(S.r[id].act[y])-mean(S.r[id].act[0]);
+const nothing=y=>mean(S.r[y>2?'A4':'A1'].none[y])-mean(S.r[y>2?'A4':'A1'].none[0]);
+function clearRuns(){S.r={};S.back='';S.mix=[];S.tries=0}
+
+function picks(){
+  if(!L)return;
+  $('#wait').hidden=true;
+  const mk=(k,sel,list)=>{$('#'+k).innerHTML=list.map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${S[sel]===x.id}" ${busy?'disabled':''}>${esc(x.n)}${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('');
+    $$('#'+k+' button').forEach(b=>b.onclick=()=>{if(S[sel]===b.dataset.v)return;S[sel]=b.dataset.v;clearRuns();save();draw();if(S.city)Object.keys(FR).forEach(k=>tell(k,{syn:'city',city:S.city}))})};
+  mk('types','city',L.types);mk('shocks','shock',L.shocks);
+}
+function table(ids,y,label){
+  const st=S.r[ids[0]].act[0];
+  return `<table class="rt"><thead><tr><th>${label}</th>${ids.map(i=>`<th>${i==='M'?'You':PLANS[i[0]].n}</th>`).join('')}</tr></thead><tbody>${L.pillars.map((p,k)=>`<tr><td>${p}</td>${ids.map(i=>`<td>${sg(S.r[i].act[y][k]-st[k])}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Overall</td>${ids.map(i=>`<td>${sg(ov(i,y))}</td>`).join('')}</tr></tbody></table>`;
+}
+function part2(){
+  if(!L)return;
+  $('#mayors').innerHTML=Object.values(PLANS).map(p=>`<div class="mayor" style="--mc:${p.c}"><h3>${p.n}: ${p.h.toLowerCase()}</h3><ul>${p.d.map(d=>`<li>${esc(dec(d).n)} <span class="muted small">(${dec(d).cost})</span></li>`).join('')}</ul><p class="small muted" style="margin:6px 0 0">${p.d.reduce((s,d)=>s+dec(d).cost,0)} of ${L.budget} budget points</p></div>`).join('');
+  const rdy=S.city&&S.shock,r=S.r,both=r.A1&&r.B1;
+  $('#s2').innerHTML=!rdy?'<p class="lock">Choose a city and a shock first.</p>':`<p style="margin:14px 0 0">Run the first year for each. Then you will be asked to judge.</p><div class="actions no-print">${['A','B'].map(k=>`<button class="btn${r[k+'1']?' ghost':''}" data-run="${k}1" ${busy?'disabled':''}>${busy===k+'1'?'Running…':(r[k+'1']?'Replay ':'Run ')+PLANS[k].n+', year one'}</button>`).join('')}</div>`;
+  $('#s2b').innerHTML=!both?'':table(['A1','B1'],2,'Change after one year')+`<p class="step2">The council asks for your advice. Only one mayor’s plan gets its money renewed. Which one?</p><div class="pick" id="back">${[['A','Renew Mayor A'],['B','Renew Mayor B'],['W','Ask for more time before judging']].map(x=>`<button type="button" data-b="${x[0]}" aria-pressed="${S.back===x[0]}" ${S.back&&(r.A4||r.B4)?'disabled':''}>${x[1]}</button>`).join('')}</div>`;
+  $$('#s2 [data-run]').forEach(b=>b.onclick=()=>{const k=b.dataset.run[0];sim(b.dataset.run,PLANS[k].d,PLANS[k].n,0,2)});
+  $$('#back button').forEach(b=>b.onclick=()=>{S.back=b.dataset.b;save();draw()});
+}
+function chart(ids){
+  const sm=innerWidth<680,W=sm?350:640,H=250,l=sm?26:40,rr=sm?84:96,t=16,bt=34,Y=sm?['Start','Shock','Y1','Y2','Y3','Y4']:['Before','Shock','Year 1','Year 2','Year 3','Year 4'];
+  const ser=ids.map(i=>({n:i==='M'?'You':PLANS[i[0]].n,c:i==='M'?'#6b4a7d':PLANS[i[0]].c,d:i[0]==='B'?'7 4':i==='M'?'2 4':'',v:S.r[i].act.map((x,y)=>ov(i,y))}));
+  ser.push({n:sm?'No action':'No decisions',c:'#8a958f',d:'',v:S.r.A4.none.map((x,y)=>nothing5(y))});
+  const all=ser.flatMap(s=>s.v),lo=Math.floor(Math.min(...all)),hi=Math.ceil(Math.max(...all));
+  const X=i=>l+i*(W-l-rr)/5,YY=v=>t+(hi-v)/(hi-lo)*(H-t-bt);
+  let g='';for(let v=lo;v<=hi;v++)g+=`<line x1="${l}" x2="${W-rr}" y1="${YY(v)}" y2="${YY(v)}" stroke="${v?'#eee7d9':'#8a958f'}"/><text x="${l-8}" y="${YY(v)+4}" text-anchor="end" style="font:12px Arial;fill:#5a6860">${v>0?'+':v<0?'−':''}${Math.abs(v)}</text>`;
+  Y.forEach((y,i)=>g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" style="font:12px Arial;fill:#5a6860">${y}</text>`);
+  g+=`<rect x="${X(2)-14}" y="${t}" width="28" height="${H-t-bt}" fill="#b04522" opacity=".08"/>`;
+  ser.forEach(s=>g+=`<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" stroke-dasharray="${s.d}" points="${s.v.map((v,i)=>X(i)+','+YY(v)).join(' ')}"/>`);
+  // labels at the end of each line, kept at least 16 apart
+  const lb=ser.map(s=>({s,y:YY(s.v[5])})).sort((a,b)=>a.y-b.y);lb.forEach((b,i)=>{if(i&&b.y<lb[i-1].y+16)b.y=lb[i-1].y+16});
+  lb.forEach(b=>g+=`<text x="${X(5)+8}" y="${b.y+4}" style="font:600 13px Arial;fill:${b.s.c==='#8a958f'?'#5a6860':b.s.c}">${b.s.n}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Change in the overall score from the start: ${ser.map(s=>s.n+' '+sg(s.v[2])+' after year one and '+sg(s.v[5])+' after year four').join('; ')}">${g}</svg>`;
+}
+const nothing5=y=>mean(S.r.A4.none[y])-mean(S.r.A4.none[0]);
+function part3(){
+  if(!L)return;
+  const r=S.r,el=$('#s3');
+  if(!S.back){el.innerHTML='<p class="lock">Give your advice after year one first.</p>';return}
+  const done=r.A4&&r.B4;
+  let h=`<p style="margin:0">The council listened, and then something rare happened: both plans were left to run. Let the other three years pass.</p><div class="actions no-print">${['A','B'].map(k=>`<button class="btn${r[k+'4']?' ghost':''}" data-run="${k}4" ${busy?'disabled':''}>${busy===k+'4'?'Running…':(r[k+'4']?'Replay ':'Run ')+PLANS[k].n+' to year four'}</button>`).join('')}</div>`;
+  if(done){
+    const a1=ov('A4',2),b1=ov('B4',2),a4=ov('A4',5),b4=ov('B4',5),x=[3,4,5].find(y=>ov('B4',y)>ov('A4',y));
+    const g=L.pillars.map((p,k)=>({p,d:r.A4.act[2][k]-r.B4.act[2][k]})).sort((p,q)=>q.d-p.d)[0];
+    const fb={A:`You renewed Mayor A. On the evidence of year one, that was a fair reading: ${sg(a1)} against ${sg(b1)}. By year four Mayor B stands higher, and with only one renewal to give, that plan would have ended before anyone saw it work.`,
+      B:`You renewed Mayor B, although the first figures were weaker: ${sg(b1)} against ${sg(a1)}. By year four that plan stands higher. Now imagine defending it to the council in year one, and ask what you would have shown them.`,
+      W:`You asked for more time. The figures bear you out, because the order changes later. Waiting has a price too: someone has to say what they will look at in the meantime, and when they will decide.`}[S.back];
+    h+=`<div class="cmp"><p class="step2">Change in the overall score since before the shock</p>${chart(['A4','B4'])}</div>
+    <div class="panel"><h3>Mayor B passes Mayor A in year ${x-1}</h3><p>${fb}</p><p>After four years: Mayor A ${sg(a4)}, Mayor B ${sg(b4)}. With no decisions at all, ${sg(nothing5(5))}.</p></div>
+    <p class="step2">What did Mayor A do that the final score forgets?</p>
+    <p style="margin:0">Look back at year one. ${g.p} stood ${f1(g.d)} points higher under Mayor A. The people behind those points needed help that year, and could not have waited for the trees to grow or the walls to be insulated. A slow plan with nothing for the first year leaves them on their own.</p>
+    <details style="margin-top:12px"><summary>See every pillar after four years</summary>${table(['A4','B4'],5,'Change after four years')}</details>
+    <div class="auto"><b>Why it comes out this way.</b> The simulator is told that some decisions act fast and fade, and others start small and build. You are watching that assumption play out, so the order would be the same in any city or shock you pick here. In a real city nobody hands you the delay in advance. That is why it needs saying aloud before the first review.</div>
+    <div class="panel">${note1(role==='inside'?'Before a slow project starts, write down with finance what year one should look like. A plan that has announced its own dip is harder to cancel.':'When you evaluate after one year, say which results it was too early to see, and name the year when they could be seen.')}</div>`;
+  }
+  el.innerHTML=h;
+  $$('#s3 [data-run]').forEach(b=>b.onclick=()=>{const k=b.dataset.run[0];sim(b.dataset.run,PLANS[k].d,PLANS[k].n,2,5)});
+}
+function part4(){
+  if(!L)return;
+  const r=S.r;
+  if(!(r.A4&&r.B4)){$('#s4').innerHTML='<p class="lock">See both mayors through to year four first.</p>';$('#s4b').innerHTML='';return}
+  const left=L.budget-S.mix.reduce((s,d)=>s+dec(d).cost,0),b1=ov('B4',2),a4=ov('A4',5);
+  $('#s4').innerHTML=`<p style="margin:0">Same city, same shock, same ${L.budget} points, up to three decisions. Try to do better than Mayor B after one year (${sg(b1)}) and better than Mayor A after four (${sg(a4)}).</p><p class="step2">${left} point${Math.abs(left)===1?'':'s'} left</p>
+  <div class="pick" id="mix">${L.decisions.map(d=>{const on=S.mix.includes(d.id);return `<button type="button" data-d="${d.id}" aria-pressed="${on}" ${busy||(!on&&(S.mix.length>=3||d.cost>left))?'disabled':''}><span class="c">${d.cost<0?'+'+(-d.cost):d.cost}</span>${esc(d.n)}<small>${esc(d.s)}</small></button>`}).join('')}</div>
+  ${left<0?'<p class="lock">That is over budget. Take one decision out.</p>':''}
+  <div class="actions no-print"><button class="btn" id="mrun" ${busy||!S.mix.length||left<0?'disabled':''}>${busy==='M'?'Running…':'Run my four years'}</button></div>`;
+  $$('#mix button').forEach(b=>b.onclick=()=>{const d=b.dataset.d;S.mix=S.mix.includes(d)?S.mix.filter(x=>x!==d):S.mix.concat(d);delete S.r.M;save();draw()});
+  $('#mrun').onclick=()=>{S.tries++;sim('M',S.mix,'Your plan',0,5)};
+  if(!r.M||busy==='M'){$('#s4b').innerHTML='';return}
+  const m1=ov('M',2),m4=ov('M',5),o1=m1>b1,o4=m4>a4;
+  $('#s4b').innerHTML=`<div class="cmp">${chart(['A4','B4','M'])}</div><div class="panel"><h3>${o1&&o4?'Both: help in time, and something that lasts':o1?'Good early, and it fades':o4?'Strong later, and a hard first year':'Neither, this time'}</h3><p>Your plan: ${sg(m1)} after one year, ${sg(m4)} after four.</p><p style="margin:0">${o1&&o4?'You reached both marks. Say out loud which of your decisions carried year one and which carried year four; that sentence is what a council needs to hear before it votes.':o1?'You beat Mayor B in year one and fell short of Mayor A by year four. Swap one quick decision for something that builds.':o4?'You beat Mayor A by year four and fell short of Mayor B in year one. Which of your decisions reaches people first?':'You missed both marks. Look for one decision that fits this shock directly, and one that builds slowly.'}</p></div>
+  <p class="small muted" style="margin:10px 0 0">Want to shape your own city, or let a second shock arrive? <a href="${SIM}?city=${S.city}&amp;shock=${S.shock}&amp;plan=${S.mix.join(',')}" target="_blank" rel="noopener">Carry on in the full Syn.city simulator</a>.</p>`;
+}
+function part5(){
+  const a=S.judge,b=S.show,g=$('#gap');
+  if(a<0||b<0){g.innerHTML='';return}
+  g.innerHTML=`<div class="panel"><h3>${b>a?'Judged before it can show':b===a?'Judged when it can show':'Showing before it is judged'}</h3><p>${b>a?`People will look ${low(WHEN[a])}. The result can only show ${low(WHEN[b])}. In between, silence will be read as failure, unless you say now what to expect.`:b===a?'The timing fits. Check that the people judging know this too, and that nobody plans to look earlier.':'You will have results before anyone asks. Bring them forward yourself, while there is still time to adjust.'}</p>${note1(b>a?(role==='inside'?'Ask for a second review date in the same decision that sets the first.':'Put both dates in your report: the one the city uses, and the one the result needs.'):(role==='inside'?'Check whether an election or a budget round falls earlier.':'Ask who set the review date, and what it was meant to show.'))}</div>`;
+}
+function note(){
+  const r=S.r,done=L&&r.A4&&r.B4;
+  $('#note').textContent=`My four-year wait · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+${done?`In the simulator: ${nm('types',S.city)}, ${low(nm('shocks',S.shock))}. Quick help led after one year (${sg(ov('A4',2))} against ${sg(ov('B4',2))}); slow building led after four (${sg(ov('B4',5))} against ${sg(ov('A4',5))}).
+`:''}${done&&r.M?`My own plan: ${and(S.mix.map(d=>dec(d).n))}. ${sg(ov('M',2))} after one year, ${sg(ov('M',5))} after four.
+`:''}
+What I am waiting for: ${S.fix.trim()||'…'}
+First judged: ${S.judge>=0?low(WHEN[S.judge]):'…'}
+Could really show: ${S.show>=0?low(WHEN[S.show]):'…'}
+What I will show at the first judgement: ${S.early.trim()||'…'}
+Who needs help in the meantime, and what: ${S.mean.trim()||'…'}`;
+}
+function draw(){picks();part2();part3();part4();const on=!!(S.r.A4&&S.r.B4);if(L&&on&&!FR[4])frame(4);$('#slot4').hidden=!on;part5();note();
+  ['fix','early','mean'].forEach(k=>{if(document.activeElement!==$('#'+k))$('#'+k).value=S[k]});
+}
+frame(2);
+['judge','show'].forEach(k=>{$('#'+k).innerHTML='<option value="-1">Choose…</option>'+WHEN.map((w,i)=>`<option value="${i}"${S[k]===i?' selected':''}>${w}</option>`).join('');$('#'+k).onchange=e=>{S[k]=+e.target.value;save();part5();note()}});
+['fix','early','mean'].forEach(k=>$('#'+k).oninput=e=>{S[k]=e.target.value;save();note()});
+if(prev)$('#from1').textContent='The problem you wrote in Two Lenses: “'+prev+'” What has been tried there?';
+$('#reset').onclick=()=>{if(confirm('Clear your answers?')){S=blank();busy='';save();['judge','show'].forEach(k=>$('#'+k).value='-1');draw()}};
+$('#copy').onclick=()=>{const t=$('#note').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='Copied'},()=>{const r=document.createRange();r.selectNode($('#note'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selected: press Cmd+C'});setTimeout(()=>$('#copy').textContent='Copy',2500)};
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
+</body>
+</html>
